@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title data-translate="inventoryReport">تقرير المخزون - POS System</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="assets/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="assets/css/pos-custom.css" />
+    
+    <!-- Chart.js -->
+    <script src="assets/js/plugin/chart.js/chart.min.js"></script>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header" data-background-color="dark">
+            <span class="sidebar-title" style="font-size:1.35rem;font-weight:bold;letter-spacing:0.5px;color:#fff;padding-left:8px;">POS System</span>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+            <button class="topbar-toggler more">
+              <i class="gg-more-vertical-alt"></i>
+            </button>
+          </div>
+          <!-- End Logo Header -->
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="index.html">
+                  <i class="fas fa-home"></i>
+                  <p data-translate="dashboard">لوحة التحكم</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="pos.html">
+                  <i class="fas fa-cash-register"></i>
+                  <p data-translate="pos">نقطة البيع</p>
+                </a>
+              </li>
+              <li class="nav-section">
+                <span class="sidebar-mini-icon">
+                  <i class="fa fa-ellipsis-h"></i>
+                </span>
+                <h4 class="text-section" data-translate="posModules">وحدات نقطة البيع</h4>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#products">
+                  <i class="fas fa-box"></i>
+                  <p data-translate="products">المنتجات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="products">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="products.html">
+                        <span class="sub-item" data-translate="allProducts">جميع المنتجات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="add-product.html">
+                        <span class="sub-item" data-translate="addProduct">إضافة منتج</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="categories.html">
+                        <span class="sub-item" data-translate="categories">الفئات</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#inventory">
+                  <i class="fas fa-warehouse"></i>
+                  <p data-translate="inventory">المخزون</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="inventory">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="inventory.html">
+                        <span class="sub-item" data-translate="stockLevels">مستويات المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="low-stock.html">
+                        <span class="sub-item" data-translate="lowStock">مخزون منخفض</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#sales">
+                  <i class="fas fa-chart-line"></i>
+                  <p data-translate="sales">المبيعات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="sales">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-history.html">
+                        <span class="sub-item" data-translate="salesHistory">تاريخ المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="invoices.html">
+                        <span class="sub-item" data-translate="invoices">الفواتير</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="customers.html">
+                  <i class="fas fa-users"></i>
+                  <p data-translate="customers">العملاء</p>
+                </a>
+              </li>
+              <li class="nav-item active">
+                <a data-bs-toggle="collapse" href="#reports" class="collapsed" aria-expanded="true">
+                  <i class="fas fa-chart-bar"></i>
+                  <p data-translate="reports">التقارير</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse show" id="reports">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-report.html">
+                        <span class="sub-item" data-translate="salesReport">تقرير المبيعات</span>
+                      </a>
+                    </li>
+                    <li class="active">
+                      <a href="inventory-report.html">
+                        <span class="sub-item" data-translate="inventoryReport">تقرير المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="customer-report.html">
+                        <span class="sub-item" data-translate="customerReport">تقرير العملاء</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="settings.html">
+                  <i class="fas fa-cog"></i>
+                  <p data-translate="settings">الإعدادات</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- Logo Header -->
+            <div class="logo-header" data-background-color="dark">
+              <a href="index.html" class="logo">
+                <img
+                  src="assets/img/kaiadmin/logo_light.svg"
+                  alt="navbar brand"
+                  class="navbar-brand"
+                  height="20"
+                />
+              </a>
+              <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                  <i class="gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                  <i class="gg-menu-left"></i>
+                </button>
+              </div>
+              <button class="topbar-toggler more">
+                <i class="gg-more-vertical-alt"></i>
+              </button>
+            </div>
+            <!-- End Logo Header -->
+          </div>
+          <!-- Navbar Header -->
+          <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+            <div class="container-fluid">
+              <div class="d-flex align-items-center">
+                <h3 class="fw-bold mb-0" data-translate="inventoryReport">تقرير المخزون</h3>
+              </div>
+
+              <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+
+                <li class="nav-item">
+                  <a href="pos.html" class="btn btn-success">
+                    <i class="fas fa-cash-register"></i>
+                    <span data-translate="openPOS">فتح نقطة البيع</span>
+                  </a>
+                </li>
+                <li class="nav-item topbar-user dropdown hidden-caret ms-3">
+                  <a
+                    class="dropdown-toggle profile-pic"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    aria-expanded="false"
+                  >
+                    <div class="avatar-sm">
+                      <img
+                        src="assets/img/profile.jpg"
+                        alt="..."
+                        class="avatar-img rounded-circle"
+                      />
+                    </div>
+                    <span class="profile-username">
+                      <span class="op-7">Hi,</span>
+                      <span class="fw-bold">Admin</span>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-user animated fadeIn">
+                    <div class="dropdown-user-scroll scrollbar-outer">
+                      <li>
+                        <div class="user-box">
+                          <div class="avatar-lg">
+                            <img
+                              src="assets/img/profile.jpg"
+                              alt="image profile"
+                              class="avatar-img rounded"
+                            />
+                          </div>
+                          <div class="u-text">
+                            <h4>Admin</h4>
+                            <p class="text-muted">admin@pos.com</p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="myProfile">ملفي الشخصي</a>
+                        <a class="dropdown-item" href="#" data-translate="settings">الإعدادات</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="logout">تسجيل الخروج</a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- End Navbar -->
+        </div>
+        <br>
+        <br>
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+              <div>
+                <h3 class="fw-bold mb-3" data-translate="inventoryReport">تقرير المخزون</h3>
+                <h6 class="op-7 mb-2" data-translate="inventoryReportDesc">تحليل شامل لحالة المخزون والمنتجات</h6>
+              </div>
+              <div class="ms-md-auto py-2 py-md-0">
+                <button class="btn btn-warning btn-round" onclick="refreshReport()">
+                  <i class="fas fa-sync-alt"></i>
+                  <span data-translate="refresh">تحديث</span>
+                </button>
+                <button class="btn btn-primary btn-round" onclick="exportReport()">
+                  <i class="fas fa-download"></i>
+                  <span data-translate="export">تصدير</span>
+                </button>
+                <button class="btn btn-info btn-round no-print" onclick="printReport()">
+                  <i class="fas fa-print"></i>
+                  <span data-translate="print">طباعة</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Report Filters -->
+            <div class="row no-print">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="d-flex align-items-center">
+                      <h4 class="card-title" data-translate="reportFilters">مرشحات التقرير</h4>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-3">
+                        <div class="form-group">
+                          <label for="categoryFilter" data-translate="category">الفئة</label>
+                          <select class="form-control" id="categoryFilter" onchange="applyFilters()">
+                            <option value="all">جميع الفئات</option>
+                            <option value="electronics">إلكترونيات</option>
+                            <option value="clothing">ملابس</option>
+                            <option value="books">كتب</option>
+                            <option value="accessories">إكسسوارات</option>
+                            <option value="food">طعام ومشروبات</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-3">
+                        <div class="form-group">
+                          <label for="stockStatus" data-translate="stockStatus">حالة المخزون</label>
+                          <select class="form-control" id="stockStatus" onchange="applyFilters()">
+                            <option value="all">جميع الحالات</option>
+                            <option value="in_stock">متوفر</option>
+                            <option value="low_stock">منخفض</option>
+                            <option value="out_of_stock">نفد المخزون</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-3">
+                        <div class="form-group">
+                          <label for="supplierFilter" data-translate="supplier">المورد</label>
+                          <select class="form-control" id="supplierFilter" onchange="applyFilters()">
+                            <option value="all">جميع الموردين</option>
+                            <option value="Dell Inc">Dell Inc</option>
+                            <option value="Fashion Co">Fashion Co</option>
+                            <option value="Tech Corp">Tech Corp</option>
+                            <option value="Book Publisher">Book Publisher</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-3">
+                        <div class="form-group">
+                          <label for="reportDate" data-translate="reportDate">تاريخ التقرير</label>
+                          <input type="date" class="form-control" id="reportDate" onchange="applyFilters()">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inventory Summary -->
+            <div class="row">
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-primary bubble-shadow-small">
+                          <i class="fas fa-boxes"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="totalProducts">إجمالي المنتجات</p>
+                          <h4 class="card-title" id="totalProducts">156</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-success bubble-shadow-small">
+                          <i class="fas fa-check-circle"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="inStock">متوفر</p>
+                          <h4 class="card-title" id="inStockCount">142</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-warning bubble-shadow-small">
+                          <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="lowStock">مخزون منخفض</p>
+                          <h4 class="card-title" id="lowStockCount">12</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-danger bubble-shadow-small">
+                          <i class="fas fa-times-circle"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="outOfStock">نفد المخزون</p>
+                          <h4 class="card-title" id="outOfStockCount">2</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inventory Value Summary -->
+            <div class="row">
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-info bubble-shadow-small">
+                          <i class="fas fa-dollar-sign"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="totalValue">إجمالي قيمة المخزون</p>
+                          <h4 class="card-title" id="totalInventoryValue">485,750 ر.س</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-secondary bubble-shadow-small">
+                          <i class="fas fa-coins"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="costValue">قيمة التكلفة</p>
+                          <h4 class="card-title" id="totalCostValue">365,250 ر.س</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-success bubble-shadow-small">
+                          <i class="fas fa-chart-line"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="potentialProfit">الربح المحتمل</p>
+                          <h4 class="card-title" id="potentialProfit">120,500 ر.س</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-warning bubble-shadow-small">
+                          <i class="fas fa-percentage"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="profitMargin">هامش الربح</p>
+                          <h4 class="card-title" id="profitMargin">24.8%</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title" data-translate="inventoryByCategory">المخزون حسب الفئة</div>
+                  </div>
+                  <div class="card-body">
+                    <div class="chart-container">
+                      <canvas id="categoryChart" style="width: 50%; height: 50%"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title" data-translate="stockStatus">حالة المخزون</div>
+                  </div>
+                  <div class="card-body">
+                    <div class="chart-container">
+                      <canvas id="stockStatusChart" style="width: 50%; height: 50%"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Products by Value -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title" data-translate="topProductsByValue">أعلى المنتجات قيمة</div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-hover">
+                        <thead>
+                          <tr>
+                            <th data-translate="product">المنتج</th>
+                            <th data-translate="quantity">الكمية</th>
+                            <th data-translate="value">القيمة</th>
+                          </tr>
+                        </thead>
+                        <tbody id="topProductsTable">
+                          <!-- Top products will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title" data-translate="lowStockAlerts">تنبيهات المخزون المنخفض</div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-hover">
+                        <thead>
+                          <tr>
+                            <th data-translate="product">المنتج</th>
+                            <th data-translate="current">الحالي</th>
+                            <th data-translate="minimum">الأدنى</th>
+                            <th data-translate="status">الحالة</th>
+                          </tr>
+                        </thead>
+                        <tbody id="lowStockAlertsTable">
+                          <!-- Low stock alerts will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Inventory Table -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="d-flex align-items-center">
+                      <h4 class="card-title" data-translate="detailedInventory">تفاصيل المخزون</h4>
+                      <div class="ms-auto">
+                        <div class="input-group">
+                          <input type="text" class="form-control" id="searchInventory" 
+                                 data-translate="searchProducts" placeholder="البحث في المنتجات...">
+                          <div class="input-group-append">
+                            <button class="btn btn-search pe-1">
+                              <i class="fa fa-search search-icon"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table id="inventoryTable" class="display table table-striped table-hover">
+                        <thead>
+                          <tr>
+                            <th data-translate="product">المنتج</th>
+                            <th data-translate="category">الفئة</th>
+                            <th data-translate="currentStock">المخزون الحالي</th>
+                            <th data-translate="minStock">الحد الأدنى</th>
+                            <th data-translate="unitPrice">سعر الوحدة</th>
+                            <th data-translate="totalValue">إجمالي القيمة</th>
+                            <th data-translate="supplier">المورد</th>
+                            <th data-translate="status">الحالة</th>
+                          </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                          <!-- Inventory details will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer no-print">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="copyright">
+              2024, POS System
+            </div>
+            <div class="text-center">
+              Created by Control A team
+            </div>
+            <div>
+              <span data-translate="version">الإصدار</span> 1.0.0
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!--   Core JS Files   -->
+    <script src="assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Datatables -->
+    <script src="assets/js/plugin/datatables/datatables.min.js"></script>
+
+    <!-- Sweet Alert -->
+    <script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="assets/js/kaiadmin.min.js"></script>
+
+    <!-- i18n and POS System -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/pos-system.js"></script>
+
+    <script>
+      // Inventory report functionality
+      let inventoryData = [];
+      let filteredData = [];
+      let categoryChart, stockStatusChart;
+
+      // Load inventory data on page load
+      document.addEventListener('DOMContentLoaded', function() {
+        loadInventoryData();
+        initializeCharts();
+        initializeDataTable();
+        setDefaultDate();
+      });
+
+      function loadInventoryData() {
+        // In a real application, this would fetch from a database
+        inventoryData = [
+          {
+            id: 1,
+            name: "لابتوب ديل",
+            nameEn: "Dell Laptop",
+            category: "electronics",
+            currentStock: 15,
+            minStock: 5,
+            unitPrice: 2500.00,
+            costPrice: 2000.00,
+            supplier: "Dell Inc",
+            lastUpdated: "2024-01-20"
+          },
+          {
+            id: 2,
+            name: "قميص قطني",
+            nameEn: "Cotton Shirt",
+            category: "clothing",
+            currentStock: 50,
+            minStock: 10,
+            unitPrice: 85.00,
+            costPrice: 60.00,
+            supplier: "Fashion Co",
+            lastUpdated: "2024-01-19"
+          },
+          {
+            id: 3,
+            name: "هاتف ذكي",
+            nameEn: "Smartphone",
+            category: "electronics",
+            currentStock: 8,
+            minStock: 5,
+            unitPrice: 1200.00,
+            costPrice: 900.00,
+            supplier: "Tech Corp",
+            lastUpdated: "2024-01-21"
+          },
+          {
+            id: 4,
+            name: "كتاب البرمجة",
+            nameEn: "Programming Book",
+            category: "books",
+            currentStock: 25,
+            minStock: 5,
+            unitPrice: 45.00,
+            costPrice: 30.00,
+            supplier: "Book Publisher",
+            lastUpdated: "2024-01-18"
+          },
+          {
+            id: 5,
+            name: "ساعة يد",
+            nameEn: "Wrist Watch",
+            category: "accessories",
+            currentStock: 3,
+            minStock: 5,
+            unitPrice: 350.00,
+            costPrice: 250.00,
+            supplier: "Watch Maker",
+            lastUpdated: "2024-01-17"
+          },
+          {
+            id: 6,
+            name: "قهوة عربية",
+            nameEn: "Arabic Coffee",
+            category: "food",
+            currentStock: 100,
+            minStock: 20,
+            unitPrice: 25.00,
+            costPrice: 18.00,
+            supplier: "Coffee Roasters",
+            lastUpdated: "2024-01-22"
+          },
+          {
+            id: 7,
+            name: "ماوس لاسلكي",
+            nameEn: "Wireless Mouse",
+            category: "electronics",
+            currentStock: 0,
+            minStock: 10,
+            unitPrice: 175.00,
+            costPrice: 120.00,
+            supplier: "Tech Corp",
+            lastUpdated: "2024-01-16"
+          },
+          {
+            id: 8,
+            name: "حزام جلدي",
+            nameEn: "Leather Belt",
+            category: "accessories",
+            currentStock: 2,
+            minStock: 8,
+            unitPrice: 170.00,
+            costPrice: 110.00,
+            supplier: "Fashion Co",
+            lastUpdated: "2024-01-15"
+          }
+        ];
+
+        filteredData = [...inventoryData];
+        updateSummaryStats();
+        renderInventoryTable();
+        renderTopProducts();
+        renderLowStockAlerts();
+        updateCharts();
+      }
+
+      function updateSummaryStats() {
+        const totalProducts = filteredData.length;
+        const inStock = filteredData.filter(item => item.currentStock > item.minStock).length;
+        const lowStock = filteredData.filter(item => item.currentStock > 0 && item.currentStock <= item.minStock).length;
+        const outOfStock = filteredData.filter(item => item.currentStock === 0).length;
+
+        const totalValue = filteredData.reduce((sum, item) => sum + (item.currentStock * item.unitPrice), 0);
+        const totalCost = filteredData.reduce((sum, item) => sum + (item.currentStock * item.costPrice), 0);
+        const potentialProfit = totalValue - totalCost;
+        const profitMargin = totalValue > 0 ? ((potentialProfit / totalValue) * 100) : 0;
+
+        document.getElementById('totalProducts').textContent = totalProducts;
+        document.getElementById('inStockCount').textContent = inStock;
+        document.getElementById('lowStockCount').textContent = lowStock;
+        document.getElementById('outOfStockCount').textContent = outOfStock;
+        document.getElementById('totalInventoryValue').textContent = formatCurrency(totalValue);
+        document.getElementById('totalCostValue').textContent = formatCurrency(totalCost);
+        document.getElementById('potentialProfit').textContent = formatCurrency(potentialProfit);
+        document.getElementById('profitMargin').textContent = profitMargin.toFixed(1) + '%';
+      }
+
+      function renderInventoryTable() {
+        const tbody = document.getElementById('inventoryTableBody');
+        const isRTL = document.documentElement.dir === 'rtl';
+
+        tbody.innerHTML = filteredData.map(item => {
+          const productName = isRTL ? item.name : item.nameEn;
+          const categoryName = getCategoryName(item.category, isRTL);
+          const totalValue = item.currentStock * item.unitPrice;
+          const status = getStockStatus(item);
+
+          return `
+            <tr class="${item.currentStock === 0 ? 'table-danger' : item.currentStock <= item.minStock ? 'table-warning' : ''}">
+              <td>
+                <strong>${productName}</strong>
+                <br>
+                <small class="text-muted">آخر تحديث: ${formatDate(item.lastUpdated)}</small>
+              </td>
+              <td>${categoryName}</td>
+              <td>
+                <span class="badge ${item.currentStock === 0 ? 'badge-danger' : item.currentStock <= item.minStock ? 'badge-warning' : 'badge-success'}">
+                  ${item.currentStock}
+                </span>
+              </td>
+              <td>${item.minStock}</td>
+              <td>${formatCurrency(item.unitPrice)}</td>
+              <td>${formatCurrency(totalValue)}</td>
+              <td>${item.supplier}</td>
+              <td>${status}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderTopProducts() {
+        const topProducts = [...filteredData]
+          .map(item => ({
+            ...item,
+            totalValue: item.currentStock * item.unitPrice
+          }))
+          .sort((a, b) => b.totalValue - a.totalValue)
+          .slice(0, 5);
+
+        const tbody = document.getElementById('topProductsTable');
+        const isRTL = document.documentElement.dir === 'rtl';
+
+        tbody.innerHTML = topProducts.map(item => {
+          const productName = isRTL ? item.name : item.nameEn;
+          return `
+            <tr>
+              <td>${productName}</td>
+              <td>${item.currentStock}</td>
+              <td>${formatCurrency(item.totalValue)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderLowStockAlerts() {
+        const lowStockItems = filteredData.filter(item => 
+          item.currentStock <= item.minStock
+        ).slice(0, 5);
+
+        const tbody = document.getElementById('lowStockAlertsTable');
+        const isRTL = document.documentElement.dir === 'rtl';
+
+        tbody.innerHTML = lowStockItems.map(item => {
+          const productName = isRTL ? item.name : item.nameEn;
+          const status = item.currentStock === 0 ? 
+            '<span class="badge badge-danger">نفد</span>' : 
+            '<span class="badge badge-warning">منخفض</span>';
+
+          return `
+            <tr>
+              <td>${productName}</td>
+              <td>${item.currentStock}</td>
+              <td>${item.minStock}</td>
+              <td>${status}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function initializeCharts() {
+        // Category Chart
+        const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+        categoryChart = new Chart(categoryCtx, {
+          type: 'doughnut',
+          data: {
+            labels: [],
+            datasets: [{
+              data: [],
+              backgroundColor: [
+                '#007bff',
+                '#28a745',
+                '#ffc107',
+                '#dc3545',
+                '#6f42c1',
+                '#fd7e14'
+              ]
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+
+        // Stock Status Chart
+        const stockCtx = document.getElementById('stockStatusChart').getContext('2d');
+        stockStatusChart = new Chart(stockCtx, {
+          type: 'pie',
+          data: {
+            labels: ['متوفر', 'منخفض', 'نفد المخزون'],
+            datasets: [{
+              data: [],
+              backgroundColor: ['#28a745', '#ffc107', '#dc3545']
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+      }
+
+      function updateCharts() {
+        // Update Category Chart
+        const categoryData = {};
+        filteredData.forEach(item => {
+          const categoryName = getCategoryName(item.category, true);
+          categoryData[categoryName] = (categoryData[categoryName] || 0) + item.currentStock;
+        });
+
+        categoryChart.data.labels = Object.keys(categoryData);
+        categoryChart.data.datasets[0].data = Object.values(categoryData);
+        categoryChart.update();
+
+        // Update Stock Status Chart
+        const inStock = filteredData.filter(item => item.currentStock > item.minStock).length;
+        const lowStock = filteredData.filter(item => item.currentStock > 0 && item.currentStock <= item.minStock).length;
+        const outOfStock = filteredData.filter(item => item.currentStock === 0).length;
+
+        stockStatusChart.data.datasets[0].data = [inStock, lowStock, outOfStock];
+        stockStatusChart.update();
+      }
+
+      function getCategoryName(categoryId, isRTL) {
+        const categories = {
+          electronics: { ar: 'إلكترونيات', en: 'Electronics' },
+          clothing: { ar: 'ملابس', en: 'Clothing' },
+          books: { ar: 'كتب', en: 'Books' },
+          accessories: { ar: 'إكسسوارات', en: 'Accessories' },
+          food: { ar: 'طعام ومشروبات', en: 'Food & Beverages' }
+        };
+
+        return categories[categoryId] ? categories[categoryId][isRTL ? 'ar' : 'en'] : categoryId;
+      }
+
+      function getStockStatus(item) {
+        if (item.currentStock === 0) {
+          return '<span class="badge badge-danger">نفد المخزون</span>';
+        } else if (item.currentStock <= item.minStock) {
+          return '<span class="badge badge-warning">مخزون منخفض</span>';
+        } else {
+          return '<span class="badge badge-success">متوفر</span>';
+        }
+      }
+
+      function formatCurrency(amount) {
+        return `${amount.toFixed(2)} ر.س`;
+      }
+
+      function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('ar-SA');
+      }
+
+      function initializeDataTable() {
+        $('#inventoryTable').DataTable({
+          "pageLength": 10,
+          "searching": true,
+          "ordering": true,
+          "info": true,
+          "autoWidth": false,
+          "responsive": true
+        });
+      }
+
+      function setDefaultDate() {
+        const today = new Date();
+        document.getElementById('reportDate').value = today.toISOString().split('T')[0];
+      }
+
+      function applyFilters() {
+        const category = document.getElementById('categoryFilter').value;
+        const stockStatus = document.getElementById('stockStatus').value;
+        const supplier = document.getElementById('supplierFilter').value;
+
+        filteredData = inventoryData.filter(item => {
+          let matchesCategory = category === 'all' || item.category === category;
+          let matchesSupplier = supplier === 'all' || item.supplier === supplier;
+          let matchesStatus = true;
+
+          if (stockStatus !== 'all') {
+            switch(stockStatus) {
+              case 'in_stock':
+                matchesStatus = item.currentStock > item.minStock;
+                break;
+              case 'low_stock':
+                matchesStatus = item.currentStock > 0 && item.currentStock <= item.minStock;
+                break;
+              case 'out_of_stock':
+                matchesStatus = item.currentStock === 0;
+                break;
+            }
+          }
+
+          return matchesCategory && matchesSupplier && matchesStatus;
+        });
+
+        updateSummaryStats();
+        renderInventoryTable();
+        renderTopProducts();
+        renderLowStockAlerts();
+        updateCharts();
+      }
+
+      function refreshReport() {
+        loadInventoryData();
+        showAlert('success', 'تم تحديث التقرير بنجاح');
+      }
+
+      function exportReport() {
+        // In a real application, this would generate and download a report
+        showAlert('info', 'سيتم تصدير التقرير قريباً');
+      }
+
+      function printReport() {
+        window.print();
+      }
+
+      function showAlert(type, message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type === 'error' ? 'danger' : type} alert-floating alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          if (alertDiv.parentNode) {
+            alertDiv.remove();
+          }
+        }, 3000);
+      }
+
+      // Search functionality
+      document.getElementById('searchInventory').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        filteredData = inventoryData.filter(item => 
+          item.name.toLowerCase().includes(searchTerm) ||
+          item.nameEn.toLowerCase().includes(searchTerm) ||
+          item.supplier.toLowerCase().includes(searchTerm)
+        );
+        
+        renderInventoryTable();
+        updateSummaryStats();
+      });
+    </script>
+  </body>
+</html>

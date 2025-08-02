@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title data-translate="customers">إدارة العملاء - POS System</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="assets/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="assets/css/pos-custom.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header" data-background-color="dark">
+            <span class="sidebar-title" style="font-size:1.35rem;font-weight:bold;letter-spacing:0.5px;color:#fff;padding-left:8px;">POS System</span>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+            <button class="topbar-toggler more">
+              <i class="gg-more-vertical-alt"></i>
+            </button>
+          </div>
+          <!-- End Logo Header -->
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="index.html">
+                  <i class="fas fa-home"></i>
+                  <p data-translate="dashboard">لوحة التحكم</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="pos.html">
+                  <i class="fas fa-cash-register"></i>
+                  <p data-translate="pos">نقطة البيع</p>
+                </a>
+              </li>
+              <li class="nav-section">
+                <span class="sidebar-mini-icon">
+                  <i class="fa fa-ellipsis-h"></i>
+                </span>
+                <h4 class="text-section" data-translate="posModules">وحدات نقطة البيع</h4>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#products">
+                  <i class="fas fa-box"></i>
+                  <p data-translate="products">المنتجات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="products">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="products.html">
+                        <span class="sub-item" data-translate="allProducts">جميع المنتجات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="add-product.html">
+                        <span class="sub-item" data-translate="addProduct">إضافة منتج</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="categories.html">
+                        <span class="sub-item" data-translate="categories">الفئات</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#inventory">
+                  <i class="fas fa-warehouse"></i>
+                  <p data-translate="inventory">المخزون</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="inventory">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="inventory.html">
+                        <span class="sub-item" data-translate="stockLevels">مستويات المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="low-stock.html">
+                        <span class="sub-item" data-translate="lowStock">مخزون منخفض</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#sales">
+                  <i class="fas fa-chart-line"></i>
+                  <p data-translate="sales">المبيعات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="sales">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-history.html">
+                        <span class="sub-item" data-translate="salesHistory">تاريخ المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="invoices.html">
+                        <span class="sub-item" data-translate="invoices">الفواتير</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item active">
+                <a href="customers.html">
+                  <i class="fas fa-users"></i>
+                  <p data-translate="customers">العملاء</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#reports">
+                  <i class="fas fa-chart-bar"></i>
+                  <p data-translate="reports">التقارير</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="reports">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-report.html">
+                        <span class="sub-item" data-translate="salesReport">تقرير المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="inventory-report.html">
+                        <span class="sub-item" data-translate="inventoryReport">تقرير المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="customer-report.html">
+                        <span class="sub-item" data-translate="customerReport">تقرير العملاء</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="settings.html">
+                  <i class="fas fa-cog"></i>
+                  <p data-translate="settings">الإعدادات</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- Logo Header -->
+            <div class="logo-header" data-background-color="dark">
+              <a href="index.html" class="logo">
+                <img
+                  src="assets/img/kaiadmin/logo_light.svg"
+                  alt="navbar brand"
+                  class="navbar-brand"
+                  height="20"
+                />
+              </a>
+              <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                  <i class="gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                  <i class="gg-menu-left"></i>
+                </button>
+              </div>
+              <button class="topbar-toggler more">
+                <i class="gg-more-vertical-alt"></i>
+              </button>
+            </div>
+            <!-- End Logo Header -->
+          </div>
+          <!-- Navbar Header -->
+          <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+            <div class="container-fluid">
+              <div class="d-flex align-items-center">
+                <h3 class="fw-bold mb-0" data-translate="customers">إدارة العملاء</h3>
+              </div>
+
+              <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+
+                <li class="nav-item">
+                  <a href="pos.html" class="btn btn-success">
+                    <i class="fas fa-cash-register"></i>
+                    <span data-translate="openPOS">فتح نقطة البيع</span>
+                  </a>
+                </li>
+                <li class="nav-item topbar-user dropdown hidden-caret ms-3">
+                  <a
+                    class="dropdown-toggle profile-pic"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    aria-expanded="false"
+                  >
+                    <div class="avatar-sm">
+                      <img
+                        src="assets/img/profile.jpg"
+                        alt="..."
+                        class="avatar-img rounded-circle"
+                      />
+                    </div>
+                    <span class="profile-username">
+                      <span class="op-7" data-translate="hi">مرحبا</span>,
+                      <span class="fw-bold" data-translate="admin">المشرف</span>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-user animated fadeIn">
+                    <div class="dropdown-user-scroll scrollbar-outer">
+                      <li>
+                        <div class="user-box">
+                          <div class="avatar-lg">
+                            <img
+                              src="assets/img/profile.jpg"
+                              alt="image profile"
+                              class="avatar-img rounded"
+                            />
+                          </div>
+                          <div class="u-text">
+                            <h4 data-translate="admin">المشرف</h4>
+                            <p class="text-muted" data-translate="adminEmail">admin@pos.com</p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="myProfile">ملفي الشخصي</a>
+                        <a class="dropdown-item" href="#" data-translate="settings">الإعدادات</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="logout">تسجيل الخروج</a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- End Navbar -->
+        </div>
+        <br>
+        <br>
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+              <div>
+                <h3 class="fw-bold mb-3" data-translate="customers">العملاء</h3>
+                <h6 class="op-7 mb-2" data-translate="manageCustomers">إدارة وتتبع العملاء</h6>
+              </div>
+              <div class="ms-md-auto py-2 py-md-0">
+                <button class="btn btn-primary btn-round" data-bs-toggle="modal" data-bs-target="#addCustomerModal">
+                  <i class="fas fa-user-plus"></i>
+                  <span data-translate="addNewCustomer">إضافة عميل جديد</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Customer Statistics -->
+            <div class="row mb-4">
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-primary bubble-shadow-small">
+                          <i class="fas fa-users"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="totalCustomers">إجمالي العملاء</p>
+                          <h4 class="card-title" id="totalCustomersCount">0</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-info bubble-shadow-small">
+                          <i class="fas fa-star"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="loyaltyMembers">أعضاء الولاء</p>
+                          <h4 class="card-title" id="loyaltyMembersCount">0</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-success bubble-shadow-small">
+                          <i class="fas fa-shopping-cart"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="activeCustomers">العملاء النشطون</p>
+                          <h4 class="card-title" id="activeCustomersCount">0</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-warning bubble-shadow-small">
+                          <i class="fas fa-coins"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="totalLoyaltyPoints">إجمالي نقاط الولاء</p>
+                          <h4 class="card-title" id="totalLoyaltyPoints">0</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="d-flex align-items-center">
+                      <h4 class="card-title" data-translate="customersList">قائمة العملاء</h4>
+                      <div class="ms-auto">
+                        <div class="input-group">
+                          <input type="text" class="form-control" id="searchCustomers" 
+                                 data-translate="searchCustomers" placeholder="البحث في العملاء...">
+                          <div class="input-group-append">
+                            <button class="btn btn-search pe-1">
+                              <i class="fa fa-search search-icon"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table id="customersTable" class="display table table-striped table-hover">
+                        <thead>
+                          <tr>
+                            <th data-translate="customerName">اسم العميل</th>
+                            <th data-translate="phoneNumber">رقم الهاتف</th>
+                            <th data-translate="email">البريد الإلكتروني</th>
+                            <th data-translate="loyaltyPoints">نقاط الولاء</th>
+                            <th data-translate="totalPurchases">إجمالي المشتريات</th>
+                            <th data-translate="lastPurchase">آخر شراء</th>
+                            <th data-translate="actions">الإجراءات</th>
+                          </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                          <!-- Customers will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer no-print">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="copyright">
+              2024, POS System
+            </div>
+            <div class="text-center">
+              Created by Control A team
+            </div>
+            <div>
+              <span data-translate="version">الإصدار</span> 1.0.0
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div class="modal fade" id="addCustomerModal" tabindex="-1" aria-labelledby="addCustomerModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addCustomerModalLabel" data-translate="addNewCustomer">إضافة عميل جديد</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="customerForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="customerName" class="form-label" data-translate="customerName">اسم العميل</label>
+                    <input type="text" class="form-control" id="customerName" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="customerNameEn" class="form-label" data-translate="customerNameEn">اسم العميل (إنجليزي)</label>
+                    <input type="text" class="form-control" id="customerNameEn" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="customerPhone" class="form-label" data-translate="phoneNumber">رقم الهاتف</label>
+                    <input type="tel" class="form-control" id="customerPhone" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="customerEmail" class="form-label" data-translate="email">البريد الإلكتروني</label>
+                    <input type="email" class="form-control" id="customerEmail">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="customerAddress" class="form-label" data-translate="address">العنوان</label>
+                    <textarea class="form-control" id="customerAddress" rows="3"></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label for="customerBirthdate" class="form-label" data-translate="birthdate">تاريخ الميلاد</label>
+                    <input type="date" class="form-control" id="customerBirthdate">
+                  </div>
+                  <div class="mb-3">
+                    <label for="customerGender" class="form-label" data-translate="gender">الجنس</label>
+                    <select class="form-control" id="customerGender">
+                      <option value="">اختر الجنس</option>
+                      <option value="male">ذكر</option>
+                      <option value="female">أنثى</option>
+                    </select>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="loyaltyMember" checked>
+                    <label class="form-check-label" for="loyaltyMember" data-translate="loyaltyMember">
+                      عضو في برنامج الولاء
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+            <button type="button" class="btn btn-primary" onclick="saveCustomer()">
+              <i class="fas fa-save"></i>
+              <span data-translate="save">حفظ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Customer Modal -->
+    <div class="modal fade" id="editCustomerModal" tabindex="-1" aria-labelledby="editCustomerModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editCustomerModalLabel" data-translate="editCustomer">تعديل العميل</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editCustomerForm">
+              <input type="hidden" id="editCustomerId">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="editCustomerName" class="form-label" data-translate="customerName">اسم العميل</label>
+                    <input type="text" class="form-control" id="editCustomerName" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editCustomerNameEn" class="form-label" data-translate="customerNameEn">اسم العميل (إنجليزي)</label>
+                    <input type="text" class="form-control" id="editCustomerNameEn" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editCustomerPhone" class="form-label" data-translate="phoneNumber">رقم الهاتف</label>
+                    <input type="tel" class="form-control" id="editCustomerPhone" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editCustomerEmail" class="form-label" data-translate="email">البريد الإلكتروني</label>
+                    <input type="email" class="form-control" id="editCustomerEmail">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="editCustomerAddress" class="form-label" data-translate="address">العنوان</label>
+                    <textarea class="form-control" id="editCustomerAddress" rows="3"></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editCustomerBirthdate" class="form-label" data-translate="birthdate">تاريخ الميلاد</label>
+                    <input type="date" class="form-control" id="editCustomerBirthdate">
+                  </div>
+                  <div class="mb-3">
+                    <label for="editCustomerGender" class="form-label" data-translate="gender">الجنس</label>
+                    <select class="form-control" id="editCustomerGender">
+                      <option value="">اختر الجنس</option>
+                      <option value="male">ذكر</option>
+                      <option value="female">أنثى</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editLoyaltyPoints" class="form-label" data-translate="loyaltyPoints">نقاط الولاء</label>
+                    <input type="number" class="form-control" id="editLoyaltyPoints" min="0">
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="editLoyaltyMember">
+                    <label class="form-check-label" for="editLoyaltyMember" data-translate="loyaltyMember">
+                      عضو في برنامج الولاء
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+            <button type="button" class="btn btn-primary" onclick="updateCustomer()">
+              <i class="fas fa-save"></i>
+              <span data-translate="update">تحديث</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div class="modal fade" id="customerDetailsModal" tabindex="-1" aria-labelledby="customerDetailsModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="customerDetailsModalLabel" data-translate="customerDetails">تفاصيل العميل</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="customerDetailsContent">
+            <!-- Customer details will be loaded here -->
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="close">إغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--   Core JS Files   -->
+    <script src="assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Datatables -->
+    <script src="assets/js/plugin/datatables/datatables.min.js"></script>
+
+    <!-- Sweet Alert -->
+    <script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="assets/js/kaiadmin.min.js"></script>
+
+    <!-- i18n and POS System -->
+    <script src="assets/js/i18n.js"></script>
+
+    <script>
+      // Customers management functionality
+      let customers = [];
+      let editingCustomerId = null;
+
+      // Load customers on page load
+      document.addEventListener('DOMContentLoaded', function() {
+        loadCustomers();
+        initializeDataTable();
+        updateStatistics();
+      });
+
+      function loadCustomers() {
+        // In a real application, this would fetch from a database
+        customers = [
+          {
+            id: 1,
+            name: "أحمد محمد علي",
+            nameEn: "Ahmed Mohammed Ali",
+            phone: "+966501234567",
+            email: "ahmed@example.com",
+            address: "الرياض، حي النخيل، شارع الملك فهد",
+            birthdate: "1985-03-15",
+            gender: "male",
+            loyaltyPoints: 150,
+            totalPurchases: 2500.00,
+            lastPurchase: "2024-01-20",
+            isLoyaltyMember: true,
+            joinDate: "2023-06-15"
+          },
+          {
+            id: 2,
+            name: "فاطمة علي حسن",
+            nameEn: "Fatima Ali Hassan",
+            phone: "+966507654321",
+            email: "fatima@example.com",
+            address: "جدة، حي الصفا، شارع التحلية",
+            birthdate: "1990-07-22",
+            gender: "female",
+            loyaltyPoints: 75,
+            totalPurchases: 1200.00,
+            lastPurchase: "2024-01-18",
+            isLoyaltyMember: true,
+            joinDate: "2023-08-10"
+          },
+          {
+            id: 3,
+            name: "محمد عبدالله",
+            nameEn: "Mohammed Abdullah",
+            phone: "+966512345678",
+            email: "mohammed@example.com",
+            address: "الدمام، حي الشاطئ، شارع الخليج",
+            birthdate: "1988-12-05",
+            gender: "male",
+            loyaltyPoints: 200,
+            totalPurchases: 3200.00,
+            lastPurchase: "2024-01-22",
+            isLoyaltyMember: true,
+            joinDate: "2023-05-20"
+          },
+          {
+            id: 4,
+            name: "نورا سعد",
+            nameEn: "Nora Saad",
+            phone: "+966598765432",
+            email: "nora@example.com",
+            address: "مكة المكرمة، حي العزيزية",
+            birthdate: "1992-09-18",
+            gender: "female",
+            loyaltyPoints: 50,
+            totalPurchases: 800.00,
+            lastPurchase: "2024-01-15",
+            isLoyaltyMember: false,
+            joinDate: "2023-11-05"
+          },
+          {
+            id: 5,
+            name: "خالد الأحمد",
+            nameEn: "Khalid Al-Ahmad",
+            phone: "+966523456789",
+            email: "khalid@example.com",
+            address: "المدينة المنورة، حي قباء",
+            birthdate: "1983-04-30",
+            gender: "male",
+            loyaltyPoints: 300,
+            totalPurchases: 4500.00,
+            lastPurchase: "2024-01-25",
+            isLoyaltyMember: true,
+            joinDate: "2023-04-12"
+          }
+        ];
+
+        renderCustomersTable();
+      }
+
+      function renderCustomersTable() {
+        const tbody = document.getElementById('customersTableBody');
+        const isRTL = document.documentElement.dir === 'rtl';
+
+        tbody.innerHTML = customers.map(customer => {
+          const customerName = isRTL ? customer.name : customer.nameEn;
+          const lastPurchaseDate = customer.lastPurchase ? new Date(customer.lastPurchase).toLocaleDateString() : '-';
+
+          return `
+            <tr>
+              <td>
+                <div class="d-flex align-items-center">
+                  <div class="avatar avatar-sm me-2">
+                    <span class="avatar-title rounded-circle bg-primary">
+                      ${customerName.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                  <div>
+                    <strong>${customerName}</strong>
+                    ${customer.isLoyaltyMember ? '<span class="loyalty-badge ms-2">VIP</span>' : ''}
+                  </div>
+                </div>
+              </td>
+              <td>${customer.phone}</td>
+              <td>${customer.email || '-'}</td>
+              <td>
+                <span class="badge badge-success">${customer.loyaltyPoints}</span>
+              </td>
+              <td>${formatCurrency(customer.totalPurchases)}</td>
+              <td>${lastPurchaseDate}</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-sm btn-info" onclick="viewCustomer(${customer.id})" title="عرض">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" onclick="editCustomer(${customer.id})" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteCustomer(${customer.id})" title="حذف">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function updateStatistics() {
+        const totalCustomers = customers.length;
+        const loyaltyMembers = customers.filter(c => c.isLoyaltyMember).length;
+        const activeCustomers = customers.filter(c => {
+          const lastPurchase = new Date(c.lastPurchase);
+          const thirtyDaysAgo = new Date();
+          thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+          return lastPurchase >= thirtyDaysAgo;
+        }).length;
+        const totalLoyaltyPoints = customers.reduce((sum, c) => sum + c.loyaltyPoints, 0);
+
+        document.getElementById('totalCustomersCount').textContent = totalCustomers;
+        document.getElementById('loyaltyMembersCount').textContent = loyaltyMembers;
+        document.getElementById('activeCustomersCount').textContent = activeCustomers;
+        document.getElementById('totalLoyaltyPoints').textContent = totalLoyaltyPoints;
+      }
+
+      function formatCurrency(amount) {
+        const isRTL = document.documentElement.dir === 'rtl';
+        const currency = isRTL ? 'ر.س' : 'SAR';
+        const formattedAmount = amount.toFixed(2);
+        
+        return isRTL ? `${formattedAmount} ${currency}` : `${currency} ${formattedAmount}`;
+      }
+
+      function initializeDataTable() {
+        $('#customersTable').DataTable({
+          "pageLength": 10,
+          "searching": true,
+          "ordering": true,
+          "info": true,
+          "autoWidth": false,
+          "responsive": true
+        });
+      }
+
+      function saveCustomer() {
+        const form = document.getElementById('customerForm');
+
+        const newCustomer = {
+          id: Date.now(),
+          name: document.getElementById('customerName').value,
+          nameEn: document.getElementById('customerNameEn').value,
+          phone: document.getElementById('customerPhone').value,
+          email: document.getElementById('customerEmail').value,
+          address: document.getElementById('customerAddress').value,
+          birthdate: document.getElementById('customerBirthdate').value,
+          gender: document.getElementById('customerGender').value,
+          loyaltyPoints: 0,
+          totalPurchases: 0,
+          lastPurchase: null,
+          isLoyaltyMember: document.getElementById('loyaltyMember').checked,
+          joinDate: new Date().toISOString().split('T')[0]
+        };
+
+        customers.push(newCustomer);
+        renderCustomersTable();
+        updateStatistics();
+        
+        // Close modal and reset form
+        const modal = bootstrap.Modal.getInstance(document.getElementById('addCustomerModal'));
+        modal.hide();
+        form.reset();
+
+        showAlert('success', window.translate('customerAdded') || 'تم إضافة العميل بنجاح');
+      }
+
+      function editCustomer(customerId) {
+        const customer = customers.find(c => c.id === customerId);
+        if (!customer) return;
+
+        editingCustomerId = customerId;
+
+        // Fill edit form
+        document.getElementById('editCustomerId').value = customer.id;
+        document.getElementById('editCustomerName').value = customer.name;
+        document.getElementById('editCustomerNameEn').value = customer.nameEn;
+        document.getElementById('editCustomerPhone').value = customer.phone;
+        document.getElementById('editCustomerEmail').value = customer.email || '';
+        document.getElementById('editCustomerAddress').value = customer.address || '';
+        document.getElementById('editCustomerBirthdate').value = customer.birthdate || '';
+        document.getElementById('editCustomerGender').value = customer.gender || '';
+        document.getElementById('editLoyaltyPoints').value = customer.loyaltyPoints;
+        document.getElementById('editLoyaltyMember').checked = customer.isLoyaltyMember;
+
+        // Show edit modal
+        const modal = new bootstrap.Modal(document.getElementById('editCustomerModal'));
+        modal.show();
+      }
+
+      function updateCustomer() {
+        const customerIndex = customers.findIndex(c => c.id === editingCustomerId);
+        if (customerIndex === -1) return;
+
+        customers[customerIndex] = {
+          ...customers[customerIndex],
+          name: document.getElementById('editCustomerName').value,
+          nameEn: document.getElementById('editCustomerNameEn').value,
+          phone: document.getElementById('editCustomerPhone').value,
+          email: document.getElementById('editCustomerEmail').value,
+          address: document.getElementById('editCustomerAddress').value,
+          birthdate: document.getElementById('editCustomerBirthdate').value,
+          gender: document.getElementById('editCustomerGender').value,
+          loyaltyPoints: parseInt(document.getElementById('editLoyaltyPoints').value),
+          isLoyaltyMember: document.getElementById('editLoyaltyMember').checked
+        };
+
+        renderCustomersTable();
+        updateStatistics();
+        
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('editCustomerModal'));
+        modal.hide();
+
+        showAlert('success', window.translate('customerUpdated') || 'تم تحديث العميل بنجاح');
+      }
+
+      function viewCustomer(customerId) {
+        const customer = customers.find(c => c.id === customerId);
+        if (!customer) return;
+
+        const isRTL = document.documentElement.dir === 'rtl';
+        const customerName = isRTL ? customer.name : customer.nameEn;
+        const joinDate = new Date(customer.joinDate).toLocaleDateString();
+        const lastPurchaseDate = customer.lastPurchase ? new Date(customer.lastPurchase).toLocaleDateString() : '-';
+
+        const content = `
+          <div class="row">
+            <div class="col-md-6">
+              <div class="customer-info">
+                <div class="d-flex align-items-center mb-3">
+                  <div class="avatar avatar-lg me-3">
+                    <span class="avatar-title rounded-circle bg-primary fs-3">
+                      ${customerName.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                  <div>
+                    <h4>${customerName}</h4>
+                    ${customer.isLoyaltyMember ? '<span class="loyalty-badge ms-2">VIP</span>' : ''}
+                  </div>
+                </div>
+                
+                <div class="info-item mb-2">
+                  <strong>رقم الهاتف:</strong> ${customer.phone}
+                </div>
+                <div class="info-item mb-2">
+                  <strong>البريد الإلكتروني:</strong> ${customer.email || '-'}
+                </div>
+                <div class="info-item mb-2">
+                  <strong>العنوان:</strong> ${customer.address || '-'}
+                </div>
+                <div class="info-item mb-2">
+                  <strong>تاريخ الميلاد:</strong> ${customer.birthdate ? new Date(customer.birthdate).toLocaleDateString() : '-'}
+                </div>
+                <div class="info-item mb-2">
+                  <strong>الجنس:</strong> ${customer.gender === 'male' ? 'ذكر' : customer.gender === 'female' ? 'أنثى' : '-'}
+                </div>
+                <div class="info-item mb-2">
+                  <strong>تاريخ الانضمام:</strong> ${joinDate}
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="customer-stats">
+                <div class="stat-card mb-3 p-3 bg-light rounded">
+                  <div class="d-flex justify-content-between">
+                    <span><span data-translate="loyaltyPoints">نقاط الولاء</span></span>
+                    <strong class="text-success">${customer.loyaltyPoints}</strong>
+                  </div>
+                </div>
+                <div class="stat-card mb-3 p-3 bg-light rounded">
+                  <div class="d-flex justify-content-between">
+                    <span>إجمالي المشتريات</span>
+                    <strong class="text-primary">${formatCurrency(customer.totalPurchases)}</strong>
+                  </div>
+                </div>
+                <div class="stat-card mb-3 p-3 bg-light rounded">
+                  <div class="d-flex justify-content-between">
+                    <span>آخر شراء</span>
+                    <strong>${lastPurchaseDate}</strong>
+                  </div>
+                </div>
+                <div class="stat-card mb-3 p-3 bg-light rounded">
+                  <div class="d-flex justify-content-between">
+                    <span>حالة العضوية</span>
+                    <strong class="${customer.isLoyaltyMember ? 'text-success' : 'text-muted'}">
+                      ${customer.isLoyaltyMember ? 'عضو VIP' : 'عضو عادي'}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('customerDetailsContent').innerHTML = content;
+        
+        const modal = new bootstrap.Modal(document.getElementById('customerDetailsModal'));
+        modal.show();
+      }
+
+      function deleteCustomer(customerId) {
+        swal({
+          title: window.translate('confirm') || 'تأكيد',
+          text: window.translate('deleteCustomerConfirm') || 'هل أنت متأكد من حذف هذا العميل؟',
+          type: 'warning',
+          buttons: {
+            cancel: {
+              visible: true,
+              text: window.translate('cancel') || 'إلغاء',
+              className: 'btn btn-danger'
+            },
+            confirm: {
+              text: window.translate('delete') || 'حذف',
+              className: 'btn btn-success'
+            }
+          }
+        }).then((willDelete) => {
+          if (willDelete) {
+            customers = customers.filter(c => c.id !== customerId);
+            renderCustomersTable();
+            updateStatistics();
+            showAlert('success', window.translate('customerDeleted') || 'تم حذف العميل بنجاح');
+          }
+        });
+      }
+
+      function showAlert(type, message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type === 'error' ? 'danger' : type} alert-floating alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          if (alertDiv.parentNode) {
+            alertDiv.remove();
+          }
+        }, 3000);
+      }
+
+      // Search functionality
+      document.getElementById('searchCustomers').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredCustomers = customers.filter(customer => 
+          customer.name.toLowerCase().includes(searchTerm) ||
+          customer.nameEn.toLowerCase().includes(searchTerm) ||
+          customer.phone.includes(searchTerm) ||
+          (customer.email && customer.email.toLowerCase().includes(searchTerm))
+        );
+        
+        // Update table with filtered results
+        const tbody = document.getElementById('customersTableBody');
+        const isRTL = document.documentElement.dir === 'rtl';
+
+        tbody.innerHTML = filteredCustomers.map(customer => {
+          const customerName = isRTL ? customer.name : customer.nameEn;
+          const lastPurchaseDate = customer.lastPurchase ? new Date(customer.lastPurchase).toLocaleDateString() : '-';
+
+          return `
+            <tr>
+              <td>
+                <div class="d-flex align-items-center">
+                  <div class="avatar avatar-sm me-2">
+                    <span class="avatar-title rounded-circle bg-primary">
+                      ${customerName.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                  <div>
+                    <strong>${customerName}</strong>
+                    ${customer.isLoyaltyMember ? '<span class="loyalty-badge ms-2">VIP</span>' : ''}
+                  </div>
+                </div>
+              </td>
+              <td>${customer.phone}</td>
+              <td>${customer.email || '-'}</td>
+              <td>
+                <span class="badge badge-success">${customer.loyaltyPoints}</span>
+              </td>
+              <td>${formatCurrency(customer.totalPurchases)}</td>
+              <td>${lastPurchaseDate}</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-sm btn-info" onclick="viewCustomer(${customer.id})" title="عرض">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" onclick="editCustomer(${customer.id})" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteCustomer(${customer.id})" title="حذف">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      });
+    </script>
+  </body>
+</html>

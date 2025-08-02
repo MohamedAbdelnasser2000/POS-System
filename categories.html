@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title data-translate="categories">إدارة الفئات - POS System</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="assets/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="assets/css/pos-custom.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header" data-background-color="dark">
+            <span class="sidebar-title" style="font-size:1.35rem;font-weight:bold;letter-spacing:0.5px;color:#fff;padding-left:8px;">POS System</span>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+            <button class="topbar-toggler more">
+              <i class="gg-more-vertical-alt"></i>
+            </button>
+          </div>
+          <!-- End Logo Header -->
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="index.html">
+                  <i class="fas fa-home"></i>
+                  <p data-translate="dashboard">لوحة التحكم</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="pos.html">
+                  <i class="fas fa-cash-register"></i>
+                  <p data-translate="pos">نقطة البيع</p>
+                </a>
+              </li>
+              <li class="nav-section">
+                <span class="sidebar-mini-icon">
+                  <i class="fa fa-ellipsis-h"></i>
+                </span>
+                <h4 class="text-section" data-translate="posModules">وحدات نقطة البيع</h4>
+              </li>
+              <li class="nav-item active">
+                <a data-bs-toggle="collapse" href="#products" class="collapsed" aria-expanded="true">
+                  <i class="fas fa-box"></i>
+                  <p data-translate="products">المنتجات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse show" id="products">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="products.html">
+                        <span class="sub-item" data-translate="allProducts">جميع المنتجات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="add-product.html">
+                        <span class="sub-item" data-translate="addProduct">إضافة منتج</span>
+                      </a>
+                    </li>
+                    <li class="active">
+                      <a href="categories.html">
+                        <span class="sub-item" data-translate="categories">الفئات</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#inventory">
+                  <i class="fas fa-warehouse"></i>
+                  <p data-translate="inventory">المخزون</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="inventory">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="inventory.html">
+                        <span class="sub-item" data-translate="stockLevels">مستويات المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="low-stock.html">
+                        <span class="sub-item" data-translate="lowStock">مخزون منخفض</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#sales">
+                  <i class="fas fa-chart-line"></i>
+                  <p data-translate="sales">المبيعات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="sales">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-history.html">
+                        <span class="sub-item" data-translate="salesHistory">تاريخ المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="invoices.html">
+                        <span class="sub-item" data-translate="invoices">الفواتير</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="customers.html">
+                  <i class="fas fa-users"></i>
+                  <p data-translate="customers">العملاء</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#reports">
+                  <i class="fas fa-chart-bar"></i>
+                  <p data-translate="reports">التقارير</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="reports">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-report.html">
+                        <span class="sub-item" data-translate="salesReport">تقرير المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="inventory-report.html">
+                        <span class="sub-item" data-translate="inventoryReport">تقرير المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="customer-report.html">
+                        <span class="sub-item" data-translate="customerReport">تقرير العملاء</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="settings.html">
+                  <i class="fas fa-cog"></i>
+                  <p data-translate="settings">الإعدادات</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- Logo Header -->
+            <div class="logo-header" data-background-color="dark">
+              <a href="index.html" class="logo">
+                <img
+                  src="assets/img/kaiadmin/logo_light.svg"
+                  alt="navbar brand"
+                  class="navbar-brand"
+                  height="20"
+                />
+              </a>
+              <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                  <i class="gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                  <i class="gg-menu-left"></i>
+                </button>
+              </div>
+              <button class="topbar-toggler more">
+                <i class="gg-more-vertical-alt"></i>
+              </button>
+            </div>
+            <!-- End Logo Header -->
+          </div>
+          <!-- Navbar Header -->
+          <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+            <div class="container-fluid">
+              <div class="d-flex align-items-center">
+                <h3 class="fw-bold mb-0" data-translate="categories">إدارة الفئات</h3>
+              </div>
+
+              <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+
+                <li class="nav-item">
+                  <a href="pos.html" class="btn btn-success">
+                    <i class="fas fa-cash-register"></i>
+                    <span data-translate="openPOS">فتح نقطة البيع</span>
+                  </a>
+                </li>
+                <li class="nav-item topbar-user dropdown hidden-caret ms-3">
+                  <a
+                    class="dropdown-toggle profile-pic"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    aria-expanded="false"
+                  >
+                    <div class="avatar-sm">
+                      <img
+                        src="assets/img/profile.jpg"
+                        alt="..."
+                        class="avatar-img rounded-circle"
+                      />
+                    </div>
+                    <span class="profile-username">
+                      <span class="op-7">Hi,</span>
+                      <span class="fw-bold">Admin</span>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-user animated fadeIn">
+                    <div class="dropdown-user-scroll scrollbar-outer">
+                      <li>
+                        <div class="user-box">
+                          <div class="avatar-lg">
+                            <img
+                              src="assets/img/profile.jpg"
+                              alt="image profile"
+                              class="avatar-img rounded"
+                            />
+                          </div>
+                          <div class="u-text">
+                            <h4 data-translate="admin">Admin</h4>
+                            <p class="text-muted">admin@pos.com</p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="myProfile">ملفي الشخصي</a>
+                        <a class="dropdown-item" href="#" data-translate="settings">الإعدادات</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="logout">تسجيل الخروج</a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- End Navbar -->
+        </div>
+        <br>
+        <br>
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+              <div>
+                <h3 class="fw-bold mb-3" data-translate="categories">الفئات</h3>
+                <h6 class="op-7 mb-2" data-translate="manageCategoriesDesc">إدارة وتنظيم فئات المنتجات</h6>
+              </div>
+              <div class="ms-md-auto py-2 py-md-0">
+                <button class="btn btn-primary btn-round" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                  <i class="fas fa-plus"></i>
+                  <span data-translate="addNewCategory">إضافة فئة جديدة</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="row">
+              <!-- Categories Stats -->
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-primary bubble-shadow-small">
+                          <i class="fas fa-tags"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="totalCategories">إجمالي الفئات</p>
+                          <h4 class="card-title" id="totalCategories">8</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-info bubble-shadow-small">
+                          <i class="fas fa-box"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="productsInCategories">المنتجات في الفئات</p>
+                          <h4 class="card-title" id="productsInCategories">156</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-success bubble-shadow-small">
+                          <i class="fas fa-check-circle"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="activeCategories">الفئات النشطة</p>
+                          <h4 class="card-title" id="activeCategories">7</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-secondary bubble-shadow-small">
+                          <i class="fas fa-star"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="topCategory">الفئة الأكثر مبيعاً</p>
+                          <h4 class="card-title" id="topCategory">إلكترونيات</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="d-flex align-items-center">
+                      <h4 class="card-title" data-translate="categoriesList">قائمة الفئات</h4>
+                      <div class="ms-auto">
+                        <div class="input-group">
+                          <input type="text" class="form-control" id="searchCategories" 
+                                 data-translate="searchCategories" placeholder="البحث في الفئات...">
+                          <div class="input-group-append">
+                            <button class="btn btn-search pe-1">
+                              <i class="fa fa-search search-icon"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table id="categoriesTable" class="display table table-striped table-hover">
+                        <thead>
+                          <tr>
+                            <th data-translate="icon">الأيقونة</th>
+                            <th data-translate="categoryName">اسم الفئة</th>
+                            <th data-translate="description">الوصف</th>
+                            <th data-translate="productsCount">عدد المنتجات</th>
+                            <th data-translate="status">الحالة</th>
+                            <th data-translate="createdDate">تاريخ الإنشاء</th>
+                            <th data-translate="actions">الإجراءات</th>
+                          </tr>
+                        </thead>
+                        <tbody id="categoriesTableBody">
+                          <!-- Categories will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer no-print">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="copyright">
+              2024, POS System
+            </div>
+            <div class="text-center">
+              Created by Control A team
+            </div>
+            <div>
+              <span data-translate="version">الإصدار</span> 1.0.0
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addCategoryModalLabel" data-translate="addNewCategory">إضافة فئة جديدة</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="categoryForm">
+              <div class="mb-3">
+                <label for="categoryName" class="form-label" data-translate="categoryName">اسم الفئة (عربي)</label>
+                <input type="text" class="form-control" id="categoryName" required>
+              </div>
+              <div class="mb-3">
+                <label for="categoryNameEn" class="form-label" data-translate="categoryNameEn">اسم الفئة (إنجليزي)</label>
+                <input type="text" class="form-control" id="categoryNameEn" required>
+              </div>
+              <div class="mb-3">
+                <label for="categoryDescription" class="form-label" data-translate="description">الوصف</label>
+                <textarea class="form-control" id="categoryDescription" rows="3"></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="categoryIcon" class="form-label" data-translate="icon">الأيقونة</label>
+                <select class="form-control" id="categoryIcon">
+                  <option value="fas fa-laptop">💻 إلكترونيات</option>
+                  <option value="fas fa-tshirt">👕 ملابس</option>
+                  <option value="fas fa-book">📚 كتب</option>
+                  <option value="fas fa-gem">💎 إكسسوارات</option>
+                  <option value="fas fa-coffee">☕ طعام ومشروبات</option>
+                  <option value="fas fa-home">🏠 منزل وحديقة</option>
+                  <option value="fas fa-dumbbell">🏋️ رياضة</option>
+                  <option value="fas fa-heart">💄 جمال وعناية</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="categoryColor" class="form-label" data-translate="color">اللون</label>
+                <input type="color" class="form-control" id="categoryColor" value="#007bff">
+              </div>
+              <div class="mb-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="categoryActive" checked>
+                  <label class="form-check-label" for="categoryActive" data-translate="activeCategory">
+                    فئة نشطة
+                  </label>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+            <button type="button" class="btn btn-primary" onclick="saveCategory()">
+              <i class="fas fa-save"></i>
+              <span data-translate="save">حفظ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Category Modal -->
+    <div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editCategoryModalLabel" data-translate="editCategory">تعديل الفئة</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editCategoryForm">
+              <input type="hidden" id="editCategoryId">
+              <div class="mb-3">
+                <label for="editCategoryName" class="form-label" data-translate="categoryName">اسم الفئة (عربي)</label>
+                <input type="text" class="form-control" id="editCategoryName" required>
+              </div>
+              <div class="mb-3">
+                <label for="editCategoryNameEn" class="form-label" data-translate="categoryNameEn">اسم الفئة (إنجليزي)</label>
+                <input type="text" class="form-control" id="editCategoryNameEn" required>
+              </div>
+              <div class="mb-3">
+                <label for="editCategoryDescription" class="form-label" data-translate="description">الوصف</label>
+                <textarea class="form-control" id="editCategoryDescription" rows="3"></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="editCategoryIcon" class="form-label" data-translate="icon">الأيقونة</label>
+                <select class="form-control" id="editCategoryIcon">
+                  <option value="fas fa-laptop">💻 إلكترونيات</option>
+                  <option value="fas fa-tshirt">👕 ملابس</option>
+                  <option value="fas fa-book">📚 كتب</option>
+                  <option value="fas fa-gem">💎 إكسسوارات</option>
+                  <option value="fas fa-coffee">☕ طعام ومشروبات</option>
+                  <option value="fas fa-home">🏠 منزل وحديقة</option>
+                  <option value="fas fa-dumbbell">🏋️ رياضة</option>
+                  <option value="fas fa-heart">💄 جمال وعناية</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="editCategoryColor" class="form-label" data-translate="color">اللون</label>
+                <input type="color" class="form-control" id="editCategoryColor">
+              </div>
+              <div class="mb-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="editCategoryActive">
+                  <label class="form-check-label" for="editCategoryActive" data-translate="activeCategory">
+                    فئة نشطة
+                  </label>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+            <button type="button" class="btn btn-primary" onclick="updateCategory()">
+              <i class="fas fa-save"></i>
+              <span data-translate="update">تحديث</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--   Core JS Files   -->
+    <script src="assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Datatables -->
+    <script src="assets/js/plugin/datatables/datatables.min.js"></script>
+
+    <!-- Sweet Alert -->
+    <script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="assets/js/kaiadmin.min.js"></script>
+
+    <!-- i18n and POS System -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/pos-system.js"></script>
+
+    <script>
+      // Categories management functionality
+      let categories = [];
+      let editingCategoryId = null;
+
+      // Load categories on page load
+      document.addEventListener('DOMContentLoaded', function() {
+        loadCategories();
+        initializeDataTable();
+      });
+
+      function loadCategories() {
+        // In a real application, this would fetch from a database
+        categories = [
+          {
+            id: 1,
+            name: "إلكترونيات",
+            nameEn: "Electronics",
+            description: "أجهزة إلكترونية وتقنية",
+            icon: "fas fa-laptop",
+            color: "#007bff",
+            active: true,
+            productsCount: 45,
+            createdDate: "2024-01-15"
+          },
+          {
+            id: 2,
+            name: "ملابس",
+            nameEn: "Clothing",
+            description: "ملابس رجالية ونسائية",
+            icon: "fas fa-tshirt",
+            color: "#28a745",
+            active: true,
+            productsCount: 32,
+            createdDate: "2024-01-16"
+          },
+          {
+            id: 3,
+            name: "كتب",
+            nameEn: "Books",
+            description: "كتب ومراجع علمية وأدبية",
+            icon: "fas fa-book",
+            color: "#ffc107",
+            active: true,
+            productsCount: 28,
+            createdDate: "2024-01-17"
+          },
+          {
+            id: 4,
+            name: "إكسسوارات",
+            nameEn: "Accessories",
+            description: "إكسسوارات ومجوهرات",
+            icon: "fas fa-gem",
+            color: "#e83e8c",
+            active: true,
+            productsCount: 19,
+            createdDate: "2024-01-18"
+          },
+          {
+            id: 5,
+            name: "طعام ومشروبات",
+            nameEn: "Food & Beverages",
+            description: "مواد غذائية ومشروبات",
+            icon: "fas fa-coffee",
+            color: "#fd7e14",
+            active: true,
+            productsCount: 15,
+            createdDate: "2024-01-19"
+          },
+          {
+            id: 6,
+            name: "منزل وحديقة",
+            nameEn: "Home & Garden",
+            description: "أدوات منزلية ونباتات",
+            icon: "fas fa-home",
+            color: "#20c997",
+            active: true,
+            productsCount: 12,
+            createdDate: "2024-01-20"
+          },
+          {
+            id: 7,
+            name: "رياضة",
+            nameEn: "Sports",
+            description: "معدات رياضية ولياقة بدنية",
+            icon: "fas fa-dumbbell",
+            color: "#6f42c1",
+            active: true,
+            productsCount: 8,
+            createdDate: "2024-01-21"
+          },
+          {
+            id: 8,
+            name: "جمال وعناية",
+            nameEn: "Beauty & Care",
+            description: "منتجات التجميل والعناية",
+            icon: "fas fa-heart",
+            color: "#dc3545",
+            active: false,
+            productsCount: 5,
+            createdDate: "2024-01-22"
+          }
+        ];
+
+        renderCategoriesTable();
+        updateStats();
+      }
+
+      function renderCategoriesTable() {
+        const tbody = document.getElementById('categoriesTableBody');
+        const isRTL = document.documentElement.dir === 'rtl';
+
+        tbody.innerHTML = categories.map(category => {
+          const categoryName = isRTL ? category.name : category.nameEn;
+          const statusBadge = category.active ? 
+            '<span class="badge badge-success">نشط</span>' : 
+            '<span class="badge badge-secondary">غير نشط</span>';
+
+          return `
+            <tr>
+              <td>
+                <div class="d-flex align-items-center">
+                  <div class="icon-preview" style="background-color: ${category.color}; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i class="${category.icon}"></i>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div>
+                  <strong>${categoryName}</strong>
+                  <br>
+                  <small class="text-muted">${isRTL ? category.nameEn : category.name}</small>
+                </div>
+              </td>
+              <td>
+                <span class="text-muted">${category.description || '-'}</span>
+              </td>
+              <td>
+                <span class="badge badge-info">${category.productsCount}</span>
+              </td>
+              <td>${statusBadge}</td>
+              <td>${formatDate(category.createdDate)}</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-sm btn-primary" onclick="editCategory(${category.id})" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-info" onclick="viewCategoryProducts(${category.id})" title="عرض المنتجات">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteCategory(${category.id})" title="حذف">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function updateStats() {
+        document.getElementById('totalCategories').textContent = categories.length;
+        document.getElementById('activeCategories').textContent = categories.filter(c => c.active).length;
+        document.getElementById('productsInCategories').textContent = categories.reduce((sum, c) => sum + c.productsCount, 0);
+        
+        const topCategory = categories.reduce((max, c) => c.productsCount > max.productsCount ? c : max, categories[0]);
+        document.getElementById('topCategory').textContent = topCategory ? topCategory.name : '-';
+      }
+
+      function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('ar-SA');
+      }
+
+      function initializeDataTable() {
+        $('#categoriesTable').DataTable({
+          "pageLength": 10,
+          "searching": true,
+          "ordering": true,
+          "info": true,
+          "autoWidth": false,
+          "responsive": true
+        });
+      }
+
+      function saveCategory() {
+        const newCategory = {
+          id: Date.now(),
+          name: document.getElementById('categoryName').value,
+          nameEn: document.getElementById('categoryNameEn').value,
+          description: document.getElementById('categoryDescription').value,
+          icon: document.getElementById('categoryIcon').value,
+          color: document.getElementById('categoryColor').value,
+          active: document.getElementById('categoryActive').checked,
+          productsCount: 0,
+          createdDate: new Date().toISOString().split('T')[0]
+        };
+
+        categories.push(newCategory);
+        renderCategoriesTable();
+        updateStats();
+        
+        // Close modal and reset form
+        const modal = bootstrap.Modal.getInstance(document.getElementById('addCategoryModal'));
+        modal.hide();
+        document.getElementById('categoryForm').reset();
+
+        showAlert('success', window.translate('categoryAdded') || 'تم إضافة الفئة بنجاح');
+      }
+
+      function editCategory(categoryId) {
+        const category = categories.find(c => c.id === categoryId);
+        if (!category) return;
+
+        editingCategoryId = categoryId;
+
+        // Fill edit form
+        document.getElementById('editCategoryId').value = category.id;
+        document.getElementById('editCategoryName').value = category.name;
+        document.getElementById('editCategoryNameEn').value = category.nameEn;
+        document.getElementById('editCategoryDescription').value = category.description;
+        document.getElementById('editCategoryIcon').value = category.icon;
+        document.getElementById('editCategoryColor').value = category.color;
+        document.getElementById('editCategoryActive').checked = category.active;
+
+        // Show edit modal
+        const modal = new bootstrap.Modal(document.getElementById('editCategoryModal'));
+        modal.show();
+      }
+
+      function updateCategory() {
+        const categoryIndex = categories.findIndex(c => c.id === editingCategoryId);
+        if (categoryIndex === -1) return;
+
+        categories[categoryIndex] = {
+          ...categories[categoryIndex],
+          name: document.getElementById('editCategoryName').value,
+          nameEn: document.getElementById('editCategoryNameEn').value,
+          description: document.getElementById('editCategoryDescription').value,
+          icon: document.getElementById('editCategoryIcon').value,
+          color: document.getElementById('editCategoryColor').value,
+          active: document.getElementById('editCategoryActive').checked
+        };
+
+        renderCategoriesTable();
+        updateStats();
+        
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('editCategoryModal'));
+        modal.hide();
+
+        showAlert('success', window.translate('categoryUpdated') || 'تم تحديث الفئة بنجاح');
+      }
+
+      function deleteCategory(categoryId) {
+        const category = categories.find(c => c.id === categoryId);
+        if (!category) return;
+
+        if (category.productsCount > 0) {
+          showAlert('error', 'لا يمكن حذف فئة تحتوي على منتجات. يرجى نقل المنتجات أولاً.');
+          return;
+        }
+
+        swal({
+          title: window.translate('confirm') || 'تأكيد',
+          text: `هل أنت متأكد من حذف فئة "${category.name}"؟`,
+          type: 'warning',
+          buttons: {
+            cancel: {
+              visible: true,
+              text: window.translate('cancel') || 'إلغاء',
+              className: 'btn btn-danger'
+            },
+            confirm: {
+              text: window.translate('delete') || 'حذف',
+              className: 'btn btn-success'
+            }
+          }
+        }).then((willDelete) => {
+          if (willDelete) {
+            categories = categories.filter(c => c.id !== categoryId);
+            renderCategoriesTable();
+            updateStats();
+            showAlert('success', window.translate('categoryDeleted') || 'تم حذف الفئة بنجاح');
+          }
+        });
+      }
+
+      function viewCategoryProducts(categoryId) {
+        const category = categories.find(c => c.id === categoryId);
+        if (!category) return;
+
+        // Redirect to products page with category filter
+        window.location.href = `products.html?category=${categoryId}`;
+      }
+
+      function showAlert(type, message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type === 'error' ? 'danger' : type} alert-floating alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          if (alertDiv.parentNode) {
+            alertDiv.remove();
+          }
+        }, 3000);
+      }
+
+      // Search functionality
+      document.getElementById('searchCategories').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredCategories = categories.filter(category => 
+          category.name.toLowerCase().includes(searchTerm) ||
+          category.nameEn.toLowerCase().includes(searchTerm) ||
+          category.description.toLowerCase().includes(searchTerm)
+        );
+        
+        // Update table with filtered results
+        const tbody = document.getElementById('categoriesTableBody');
+        const isRTL = document.documentElement.dir === 'rtl';
+
+        tbody.innerHTML = filteredCategories.map(category => {
+          const categoryName = isRTL ? category.name : category.nameEn;
+          const statusBadge = category.active ? 
+            '<span class="badge badge-success">نشط</span>' : 
+            '<span class="badge badge-secondary">غير نشط</span>';
+
+          return `
+            <tr>
+              <td>
+                <div class="d-flex align-items-center">
+                  <div class="icon-preview" style="background-color: ${category.color}; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i class="${category.icon}"></i>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div>
+                  <strong>${categoryName}</strong>
+                  <br>
+                  <small class="text-muted">${isRTL ? category.nameEn : category.name}</small>
+                </div>
+              </td>
+              <td>
+                <span class="text-muted">${category.description || '-'}</span>
+              </td>
+              <td>
+                <span class="badge badge-info">${category.productsCount}</span>
+              </td>
+              <td>${statusBadge}</td>
+              <td>${formatDate(category.createdDate)}</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-sm btn-primary" onclick="editCategory(${category.id})" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-info" onclick="viewCategoryProducts(${category.id})" title="عرض المنتجات">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteCategory(${category.id})" title="حذف">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      });
+    </script>
+  </body>
+</html>

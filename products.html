@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title data-translate="products">المنتجات - POS System</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="assets/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="assets/css/pos-custom.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header" data-background-color="dark">
+            <span class="sidebar-title" style="font-size:1.35rem;font-weight:bold;letter-spacing:0.5px;color:#fff;padding-left:8px;">POS System</span>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+            <button class="topbar-toggler more">
+              <i class="gg-more-vertical-alt"></i>
+            </button>
+          </div>
+          <!-- End Logo Header -->
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="index.html">
+                  <i class="fas fa-home"></i>
+                  <p data-translate="dashboard">لوحة التحكم</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="pos.html">
+                  <i class="fas fa-cash-register"></i>
+                  <p data-translate="pos">نقطة البيع</p>
+                </a>
+              </li>
+              <li class="nav-section">
+                <span class="sidebar-mini-icon">
+                  <i class="fa fa-ellipsis-h"></i>
+                </span>
+                <h4 class="text-section" data-translate="posModules">وحدات نقطة البيع</h4>
+              </li>
+              <li class="nav-item active">
+                <a data-bs-toggle="collapse" href="#products" class="collapsed" aria-expanded="true">
+                  <i class="fas fa-box"></i>
+                  <p data-translate="products">المنتجات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse show" id="products">
+                  <ul class="nav nav-collapse">
+                    <li class="active">
+                      <a href="products.html">
+                        <span class="sub-item" data-translate="allProducts">جميع المنتجات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="add-product.html">
+                        <span class="sub-item" data-translate="addProduct">إضافة منتج</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="categories.html">
+                        <span class="sub-item" data-translate="categories">الفئات</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#inventory">
+                  <i class="fas fa-warehouse"></i>
+                  <p data-translate="inventory">المخزون</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="inventory">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="inventory.html">
+                        <span class="sub-item" data-translate="stockLevels">مستويات المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="low-stock.html">
+                        <span class="sub-item" data-translate="lowStock">مخزون منخفض</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#sales">
+                  <i class="fas fa-chart-line"></i>
+                  <p data-translate="sales">المبيعات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="sales">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-history.html">
+                        <span class="sub-item" data-translate="salesHistory">تاريخ المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="invoices.html">
+                        <span class="sub-item" data-translate="invoices">الفواتير</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="customers.html">
+                  <i class="fas fa-users"></i>
+                  <p data-translate="customers">العملاء</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#reports">
+                  <i class="fas fa-chart-bar"></i>
+                  <p data-translate="reports">التقارير</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="reports">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-report.html">
+                        <span class="sub-item" data-translate="salesReport">تقرير المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="inventory-report.html">
+                        <span class="sub-item" data-translate="inventoryReport">تقرير المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="customer-report.html">
+                        <span class="sub-item" data-translate="customerReport">تقرير العملاء</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="settings.html">
+                  <i class="fas fa-cog"></i>
+                  <p data-translate="settings">الإعدادات</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- Logo Header -->
+            <div class="logo-header" data-background-color="dark">
+              <a href="index.html" class="logo">
+                <img
+                  src="assets/img/kaiadmin/logo_light.svg"
+                  alt="navbar brand"
+                  class="navbar-brand"
+                  height="20"
+                />
+              </a>
+              <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                  <i class="gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                  <i class="gg-menu-left"></i>
+                </button>
+              </div>
+              <button class="topbar-toggler more">
+                <i class="gg-more-vertical-alt"></i>
+              </button>
+            </div>
+            <!-- End Logo Header -->
+          </div>
+          <!-- Navbar Header -->
+          <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+            <div class="container-fluid">
+              <div class="d-flex align-items-center">
+                <h3 class="fw-bold mb-0" data-translate="products">المنتجات</h3>
+              </div>
+
+              <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+
+                <li class="nav-item">
+                  <a href="pos.html" class="btn btn-success">
+                    <i class="fas fa-cash-register"></i>
+                    <span data-translate="openPOS">فتح نقطة البيع</span>
+                  </a>
+                </li>
+                <li class="nav-item topbar-user dropdown hidden-caret ms-3">
+                  <a
+                    class="dropdown-toggle profile-pic"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    aria-expanded="false"
+                  >
+                    <div class="avatar-sm">
+                      <img
+                        src="assets/img/profile.jpg"
+                        alt="..."
+                        class="avatar-img rounded-circle"
+                      />
+                    </div>
+                    <span class="profile-username">
+                      <span class="op-7" data-translate="hello">مرحبا</span>,
+                      <span class="fw-bold" data-translate="admin">المدير</span>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-user animated fadeIn">
+                    <div class="dropdown-user-scroll scrollbar-outer">
+                      <li>
+                        <div class="user-box">
+                          <div class="avatar-lg">
+                            <img
+                              src="assets/img/profile.jpg"
+                              alt="image profile"
+                              class="avatar-img rounded"
+                            />
+                          </div>
+                          <div class="u-text">
+                            <h4 data-translate="admin">المدير</h4>
+                            <p class="text-muted" data-translate="email">البريد الإلكتروني</p>
+                            <p class="text-muted">admin@pos.com</p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="myProfile">ملفي الشخصي</a>
+                        <a class="dropdown-item" href="#" data-translate="settings">الإعدادات</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="logout">تسجيل الخروج</a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- End Navbar -->
+        </div>
+        <br>
+        <br>
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+              <div>
+                <h3 class="fw-bold mb-3" data-translate="allProducts">جميع المنتجات</h3>
+                <h6 class="op-7 mb-2" data-translate="manageProducts">إدارة وتحديث المنتجات</h6>
+              </div>
+              <div class="ms-md-auto py-2 py-md-0">
+                <button class="btn btn-primary btn-round" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                  <i class="fas fa-plus"></i>
+                  <span data-translate="addNewProduct">إضافة منتج جديد</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="d-flex align-items-center">
+                      <h4 class="card-title" data-translate="productsList">قائمة المنتجات</h4>
+                      <div class="ms-auto">
+                        <div class="input-group">
+                          <input type="text" class="form-control" id="searchProducts" 
+                                 data-translate="searchProducts" placeholder="البحث في المنتجات...">
+                          <div class="input-group-append">
+                            <button class="btn btn-search pe-1">
+                              <i class="fa fa-search search-icon"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table id="productsTable" class="display table table-striped table-hover">
+                        <thead>
+                          <tr>
+                            <th data-translate="image">الصورة</th>
+                            <th data-translate="productName">اسم المنتج</th>
+                            <th data-translate="category">الفئة</th>
+                            <th data-translate="price">السعر</th>
+                            <th data-translate="stock">المخزون</th>
+                            <th data-translate="status">الحالة</th>
+                            <th data-translate="actions">الإجراءات</th>
+                          </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                          <!-- Products will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer no-print">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="copyright">
+              2024, POS System
+            </div>
+            <div class="text-center">
+              Created by Control A team
+            </div>
+            <div>
+              <span data-translate="version">الإصدار</span> 1.0.0
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addProductModalLabel" data-translate="addNewProduct">إضافة منتج جديد</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="productForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="productName" class="form-label" data-translate="productName">اسم المنتج</label>
+                    <input type="text" class="form-control" id="productName" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="productNameEn" class="form-label" data-translate="productNameEn">اسم المنتج (إنجليزي)</label>
+                    <input type="text" class="form-control" id="productNameEn" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="productCategory" class="form-label" data-translate="category">الفئة</label>
+                    <select class="form-control" id="productCategory" required>
+                      <option value="">اختر الفئة</option>
+                      <option value="electronics">إلكترونيات</option>
+                      <option value="clothing">ملابس</option>
+                      <option value="books">كتب</option>
+                      <option value="accessories">إكسسوارات</option>
+                      <option value="food">طعام ومشروبات</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="productPrice" class="form-label" data-translate="price">السعر</label>
+                    <input type="number" class="form-control" id="productPrice" step="0.01" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="productStock" class="form-label" data-translate="stock">المخزون</label>
+                    <input type="number" class="form-control" id="productStock" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="productMinStock" class="form-label" data-translate="minStock">الحد الأدنى للمخزون</label>
+                    <input type="number" class="form-control" id="productMinStock" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="productBarcode" class="form-label" data-translate="barcode">الباركود</label>
+                    <input type="text" class="form-control" id="productBarcode" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="productSupplier" class="form-label" data-translate="supplier">المورد</label>
+                    <input type="text" class="form-control" id="productSupplier">
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="productImage" class="form-label" data-translate="productImage">صورة المنتج</label>
+                <input type="file" class="form-control" id="productImage" accept="image/*">
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+            <button type="button" class="btn btn-primary" onclick="saveProduct()">
+              <i class="fas fa-save"></i>
+              <span data-translate="save">حفظ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div class="modal fade" id="editProductModal" tabindex="-1" aria-labelledby="editProductModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editProductModalLabel" data-translate="editProduct">تعديل المنتج</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editProductForm">
+              <input type="hidden" id="editProductId">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="editProductName" class="form-label" data-translate="productName">اسم المنتج</label>
+                    <input type="text" class="form-control" id="editProductName" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editProductNameEn" class="form-label" data-translate="productNameEn">اسم المنتج (إنجليزي)</label>
+                    <input type="text" class="form-control" id="editProductNameEn" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editProductCategory" class="form-label" data-translate="category">الفئة</label>
+                    <select class="form-control" id="editProductCategory" required>
+                      <option value="">اختر الفئة</option>
+                      <option value="electronics">إلكترونيات</option>
+                      <option value="clothing">ملابس</option>
+                      <option value="books">كتب</option>
+                      <option value="accessories">إكسسوارات</option>
+                      <option value="food">طعام ومشروبات</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editProductPrice" class="form-label" data-translate="price">السعر</label>
+                    <input type="number" class="form-control" id="editProductPrice" step="0.01" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-3">
+                    <label for="editProductStock" class="form-label" data-translate="stock">المخزون</label>
+                    <input type="number" class="form-control" id="editProductStock" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editProductMinStock" class="form-label" data-translate="minStock">الحد الأدنى للمخزون</label>
+                    <input type="number" class="form-control" id="editProductMinStock" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editProductBarcode" class="form-label" data-translate="barcode">الباركود</label>
+                    <input type="text" class="form-control" id="editProductBarcode" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="editProductSupplier" class="form-label" data-translate="supplier">المورد</label>
+                    <input type="text" class="form-control" id="editProductSupplier">
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="editProductImage" class="form-label" data-translate="productImage">صورة المنتج</label>
+                <input type="file" class="form-control" id="editProductImage" accept="image/*">
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+            <button type="button" class="btn btn-primary" onclick="updateProduct()">
+              <i class="fas fa-save"></i>
+              <span data-translate="update">تحديث</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--   Core JS Files   -->
+    <script src="assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Datatables -->
+    <script src="assets/js/plugin/datatables/datatables.min.js"></script>
+
+    <!-- Sweet Alert -->
+    <script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="assets/js/kaiadmin.min.js"></script>
+
+    <!-- i18n and POS System -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/pos-system.js"></script>
+
+    <script>
+      // Products management functionality
+      let products = [];
+      let editingProductId = null;
+
+      // Load products on page load
+      document.addEventListener('DOMContentLoaded', function() {
+        loadProducts();
+        initializeDataTable();
+      });
+
+      function loadProducts() {
+        // In a real application, this would fetch from a database
+        products = [
+          {
+            id: 1,
+            name: "لابتوب ديل",
+            nameEn: "Dell Laptop",
+            price: 2500.00,
+            stock: 15,
+            minStock: 5,
+            category: "electronics",
+            barcode: "1234567890123",
+            image: "assets/img/products/laptop.svg",
+            supplier: "Dell Inc"
+          },
+          {
+            id: 2,
+            name: "قميص قطني",
+            nameEn: "Cotton Shirt",
+            price: 85.00,
+            stock: 50,
+            minStock: 10,
+            category: "clothing",
+            barcode: "2345678901234",
+            image: "assets/img/products/shirt.svg",
+            supplier: "Fashion Co"
+          },
+          {
+            id: 3,
+            name: "هاتف ذكي",
+            nameEn: "Smartphone",
+            price: 1200.00,
+            stock: 8,
+            minStock: 5,
+            category: "electronics",
+            barcode: "3456789012345",
+            image: "assets/img/products/smartphone.svg",
+            supplier: "Tech Corp"
+          },
+          {
+            id: 4,
+            name: "كتاب البرمجة",
+            nameEn: "Programming Book",
+            price: 45.00,
+            stock: 25,
+            minStock: 5,
+            category: "books",
+            barcode: "4567890123456",
+            image: "assets/img/products/book.svg",
+            supplier: "Book Publisher"
+          },
+          {
+            id: 5,
+            name: "ساعة يد",
+            nameEn: "Wrist Watch",
+            price: 350.00,
+            stock: 3,
+            minStock: 5,
+            category: "accessories",
+            barcode: "5678901234567",
+            image: "assets/img/products/watch.svg",
+            supplier: "Watch Maker"
+          },
+          {
+            id: 6,
+            name: "قهوة عربية",
+            nameEn: "Arabic Coffee",
+            price: 25.00,
+            stock: 100,
+            minStock: 20,
+            category: "food",
+            barcode: "6789012345678",
+            image: "assets/img/products/coffee.svg",
+            supplier: "Coffee Roasters"
+          }
+        ];
+
+        renderProductsTable();
+      }
+
+      function renderProductsTable() {
+        const tbody = document.getElementById('productsTableBody');
+        const isRTL = document.documentElement.dir === 'rtl';
+
+        tbody.innerHTML = products.map(product => {
+          const productName = isRTL ? product.name : product.nameEn;
+          const stockStatus = getStockStatus(product);
+          const categoryName = getCategoryName(product.category, isRTL);
+
+          return `
+            <tr>
+              <td>
+                <div style="width: 50px; height: 50px; border-radius: 5px; overflow: hidden; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 1px solid #dee2e6;">
+                  <img src="${product.image || 'assets/img/products/default.jpg'}" 
+                       alt="${productName}" style="max-width: 100%; max-height: 100%; object-fit: contain;"
+                       onerror="this.src='assets/img/products/default.jpg'">
+                </div>
+              </td>
+              <td>
+                <div>
+                  <strong>${productName}</strong>
+                  <br>
+                  <small class="text-muted">${product.barcode}</small>
+                </div>
+              </td>
+              <td>${categoryName}</td>
+              <td>${formatCurrency(product.price)}</td>
+              <td>
+                <span class="badge ${stockStatus.badgeClass}">${product.stock}</span>
+              </td>
+              <td>
+                <span class="stock-status ${stockStatus.class}">${stockStatus.text}</span>
+              </td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-sm btn-primary" onclick="editProduct(${product.id})" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteProduct(${product.id})" title="حذف">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function getStockStatus(product) {
+        if (product.stock === 0) {
+          return {
+            class: 'out-of-stock',
+            text: window.translate ? window.translate('outOfStock') : 'نفد المخزون',
+            badgeClass: 'badge-danger'
+          };
+        } else if (product.stock <= product.minStock) {
+          return {
+            class: 'low-stock',
+            text: window.translate ? window.translate('lowStock') : 'مخزون منخفض',
+            badgeClass: 'badge-warning'
+          };
+        } else {
+          return {
+            class: 'in-stock',
+            text: window.translate ? window.translate('inStock') : 'متوفر',
+            badgeClass: 'badge-success'
+          };
+        }
+      }
+
+      function getCategoryName(categoryId, isRTL) {
+        const categories = {
+          electronics: { ar: 'إلكترونيات', en: 'Electronics' },
+          clothing: { ar: 'ملابس', en: 'Clothing' },
+          books: { ar: 'كتب', en: 'Books' },
+          accessories: { ar: 'إكسسوارات', en: 'Accessories' },
+          food: { ar: 'طعام ومشروبات', en: 'Food & Beverages' }
+        };
+
+        return categories[categoryId] ? categories[categoryId][isRTL ? 'ar' : 'en'] : categoryId;
+      }
+
+      function formatCurrency(amount) {
+        const isRTL = document.documentElement.dir === 'rtl';
+        const currency = isRTL ? 'ر.س' : 'SAR';
+        const formattedAmount = amount.toFixed(2);
+        
+        return isRTL ? `${formattedAmount} ${currency}` : `${currency} ${formattedAmount}`;
+      }
+
+      function initializeDataTable() {
+        $('#productsTable').DataTable({
+          "pageLength": 10,
+          "searching": true,
+          "ordering": true,
+          "info": true,
+          "autoWidth": false,
+          "responsive": true
+        });
+      }
+
+      function saveProduct() {
+        const form = document.getElementById('productForm');
+        const formData = new FormData(form);
+
+        const newProduct = {
+          id: Date.now(),
+          name: document.getElementById('productName').value,
+          nameEn: document.getElementById('productNameEn').value,
+          category: document.getElementById('productCategory').value,
+          price: parseFloat(document.getElementById('productPrice').value),
+          stock: parseInt(document.getElementById('productStock').value),
+          minStock: parseInt(document.getElementById('productMinStock').value),
+          barcode: document.getElementById('productBarcode').value,
+          supplier: document.getElementById('productSupplier').value,
+          image: 'assets/img/products/default.jpg' // In real app, handle file upload
+        };
+
+        products.push(newProduct);
+        renderProductsTable();
+        
+        // Close modal and reset form
+        const modal = bootstrap.Modal.getInstance(document.getElementById('addProductModal'));
+        modal.hide();
+        form.reset();
+
+        showAlert('success', window.translate('productAdded'));
+      }
+
+      function editProduct(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        editingProductId = productId;
+
+        // Fill edit form
+        document.getElementById('editProductId').value = product.id;
+        document.getElementById('editProductName').value = product.name;
+        document.getElementById('editProductNameEn').value = product.nameEn;
+        document.getElementById('editProductCategory').value = product.category;
+        document.getElementById('editProductPrice').value = product.price;
+        document.getElementById('editProductStock').value = product.stock;
+        document.getElementById('editProductMinStock').value = product.minStock;
+        document.getElementById('editProductBarcode').value = product.barcode;
+        document.getElementById('editProductSupplier').value = product.supplier;
+
+        // Show edit modal
+        const modal = new bootstrap.Modal(document.getElementById('editProductModal'));
+        modal.show();
+      }
+
+      function updateProduct() {
+        const productIndex = products.findIndex(p => p.id === editingProductId);
+        if (productIndex === -1) return;
+
+        products[productIndex] = {
+          ...products[productIndex],
+          name: document.getElementById('editProductName').value,
+          nameEn: document.getElementById('editProductNameEn').value,
+          category: document.getElementById('editProductCategory').value,
+          price: parseFloat(document.getElementById('editProductPrice').value),
+          stock: parseInt(document.getElementById('editProductStock').value),
+          minStock: parseInt(document.getElementById('editProductMinStock').value),
+          barcode: document.getElementById('editProductBarcode').value,
+          supplier: document.getElementById('editProductSupplier').value
+        };
+
+        renderProductsTable();
+        
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('editProductModal'));
+        modal.hide();
+
+        showAlert('success', window.translate('productUpdated'));
+      }
+
+      function deleteProduct(productId) {
+        swal({
+          title: window.translate('confirm'),
+          text: window.translate('deleteProductConfirm') || 'هل أنت متأكد من حذف هذا المنتج؟',
+          type: 'warning',
+          buttons: {
+            cancel: {
+              visible: true,
+              text: window.translate('cancel'),
+              className: 'btn btn-danger'
+            },
+            confirm: {
+              text: window.translate('delete'),
+              className: 'btn btn-success'
+            }
+          }
+        }).then((willDelete) => {
+          if (willDelete) {
+            products = products.filter(p => p.id !== productId);
+            renderProductsTable();
+            showAlert('success', window.translate('productDeleted'));
+          }
+        });
+      }
+
+      function showAlert(type, message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type === 'error' ? 'danger' : type} alert-floating alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          if (alertDiv.parentNode) {
+            alertDiv.remove();
+          }
+        }, 3000);
+      }
+
+      // Search functionality
+      document.getElementById('searchProducts').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredProducts = products.filter(product => 
+          product.name.toLowerCase().includes(searchTerm) ||
+          product.nameEn.toLowerCase().includes(searchTerm) ||
+          product.barcode.includes(searchTerm) ||
+          product.supplier.toLowerCase().includes(searchTerm)
+        );
+        
+        // Update table with filtered results
+        const tbody = document.getElementById('productsTableBody');
+        const isRTL = document.documentElement.dir === 'rtl';
+
+        tbody.innerHTML = filteredProducts.map(product => {
+          const productName = isRTL ? product.name : product.nameEn;
+          const stockStatus = getStockStatus(product);
+          const categoryName = getCategoryName(product.category, isRTL);
+
+          return `
+            <tr>
+              <td>
+                <img src="${product.image || 'assets/img/products/default.jpg'}" 
+                     alt="${productName}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;"
+                     onerror="this.src='assets/img/products/default.jpg'">
+              </td>
+              <td>
+                <div>
+                  <strong>${productName}</strong>
+                  <br>
+                  <small class="text-muted">${product.barcode}</small>
+                </div>
+              </td>
+              <td>${categoryName}</td>
+              <td>${formatCurrency(product.price)}</td>
+              <td>
+                <span class="badge ${stockStatus.badgeClass}">${product.stock}</span>
+              </td>
+              <td>
+                <span class="stock-status ${stockStatus.class}">${stockStatus.text}</span>
+              </td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-sm btn-primary" onclick="editProduct(${product.id})" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteProduct(${product.id})" title="حذف">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      });
+    </script>
+  </body>
+</html>

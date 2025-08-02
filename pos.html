@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title data-translate="pos">نقطة البيع - POS System</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="assets/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="assets/css/pos-custom.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header" data-background-color="dark">
+            <span class="sidebar-title" style="font-size:1.35rem;font-weight:bold;letter-spacing:0.5px;color:#fff;padding-left:8px;">POS System</span>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+            <button class="topbar-toggler more">
+              <i class="gg-more-vertical-alt"></i>
+            </button>
+          </div>
+          <!-- End Logo Header -->
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="index.html">
+                  <i class="fas fa-home"></i>
+                  <p data-translate="dashboard">لوحة التحكم</p>
+                </a>
+              </li>
+              <li class="nav-item active">
+                <a href="pos.html">
+                  <i class="fas fa-cash-register"></i>
+                  <p data-translate="pos">نقطة البيع</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#products">
+                  <i class="fas fa-box"></i>
+                  <p data-translate="products">المنتجات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="products">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="products.html">
+                        <span class="sub-item" data-translate="allProducts">جميع المنتجات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="add-product.html">
+                        <span class="sub-item" data-translate="addProduct">إضافة منتج</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="categories.html">
+                        <span class="sub-item" data-translate="categories">الفئات</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#inventory">
+                  <i class="fas fa-warehouse"></i>
+                  <p data-translate="inventory">المخزون</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="inventory">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="inventory.html">
+                        <span class="sub-item" data-translate="stockLevels">مستويات المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="low-stock.html">
+                        <span class="sub-item" data-translate="lowStock">مخزون منخفض</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#sales">
+                  <i class="fas fa-chart-line"></i>
+                  <p data-translate="sales">المبيعات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="sales">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-history.html">
+                        <span class="sub-item" data-translate="salesHistory">تاريخ المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="invoices.html">
+                        <span class="sub-item" data-translate="invoices">الفواتير</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="customers.html">
+                  <i class="fas fa-users"></i>
+                  <p data-translate="customers">العملاء</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#reports">
+                  <i class="fas fa-chart-bar"></i>
+                  <p data-translate="reports">التقارير</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="reports">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-report.html">
+                        <span class="sub-item" data-translate="salesReport">تقرير المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="inventory-report.html">
+                        <span class="sub-item" data-translate="inventoryReport">تقرير المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="customer-report.html">
+                        <span class="sub-item" data-translate="customerReport">تقرير العملاء</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="settings.html">
+                  <i class="fas fa-cog"></i>
+                  <p data-translate="settings">الإعدادات</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- Logo Header -->
+            <div class="logo-header" data-background-color="dark">
+              <a href="index.html" class="logo">
+                <img
+                  src="assets/img/kaiadmin/logo_light.svg"
+                  alt="navbar brand"
+                  class="navbar-brand"
+                  height="20"
+                />
+              </a>
+              <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                  <i class="gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                  <i class="gg-menu-left"></i>
+                </button>
+              </div>
+              <button class="topbar-toggler more">
+                <i class="gg-more-vertical-alt"></i>
+              </button>
+            </div>
+            <!-- End Logo Header -->
+          </div>
+          <!-- Clean POS Header -->
+          <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+            <div class="container-fluid">
+              <div class="d-flex align-items-center">
+                <h3 class="fw-bold mb-0" data-translate="pos">نقطة البيع</h3>
+              </div>
+              <!-- Left: Title -->
+              <div class="navbar-brand pos-brand">
+                <i class="fas fa-cash-register me-2"></i>
+                <span data-translate="pos">نقطة البيع</span>
+              </div>
+
+              <!-- Center: Actions -->
+              <div class="navbar-nav mx-auto">
+                <div class="nav-item d-flex align-items-center gap-2">
+                  <!-- Customer Selection -->
+                  <button class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#customerModal" title="اختيار عميل">
+                    <i class="fas fa-user"></i>
+                    <span class="d-none d-md-inline ms-1" data-translate="customer">عميل</span>
+                  </button>
+                  
+                  <!-- Barcode Scanner -->
+                  <button class="btn btn-sm btn-primary" onclick="posSystem.openBarcodeScanner()" title="مسح الباركود">
+                    <i class="fas fa-barcode"></i>
+                    <span class="d-none d-lg-inline ms-1" data-translate="scanBarcode">مسح</span>
+                  </button>
+                  
+                  <!-- Calculator -->
+                  <button class="btn btn-sm btn-info" onclick="posSystem.toggleCalculator()" title="الحاسبة">
+                    <i class="fas fa-calculator"></i>
+                    <span class="d-none d-lg-inline ms-1" data-translate="calculator">حاسبة</span>
+                  </button>
+                  
+                  <!-- Checkout -->
+                  <button class="btn btn-sm btn-success position-relative" onclick="posSystem.openPaymentModal()" title="معالجة الدفع">
+                    <i class="fas fa-credit-card"></i>
+                    <span class="d-none d-lg-inline ms-1" data-translate="checkout">الدفع</span>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount" style="font-size: 0.6rem;">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right: User & Time -->
+              <div class="navbar-nav">
+                <div class="nav-item d-flex align-items-center gap-3">
+                  <!-- Time Display -->
+                  <div class="time-info d-none d-md-block text-light text-center">
+                    <div class="time-display" id="currentTime" style="font-size: 0.9rem; font-weight: 600;"></div>
+                    <div class="date-display" id="currentDate" style="font-size: 0.7rem; opacity: 0.8;"></div>
+                  </div>
+                  
+                  <!-- User Profile -->
+                  <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                      <img src="assets/img/profile.jpg" alt="Profile" class="rounded-circle me-1" style="width: 24px; height: 24px;">
+                      <span class="d-none d-sm-inline" data-translate="cashier">الكاشير</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i><span data-translate="myProfile">ملفي الشخصي</span></a></li>
+                      <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i><span data-translate="settings">الإعدادات</span></a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i><span data-translate="logout">تسجيل الخروج</span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </nav>
+          <!-- End Navbar -->
+        </div>
+
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="pos-container">
+              <div class="row h-100">
+                <!-- Products Section -->
+                <div class="col-lg-8">
+                  <div class="pos-products">
+                    <!-- Enhanced Search and Filter -->
+                    <div class="pos-search">
+                      <div class="row mb-3">
+                        <div class="col-md-6">
+                          <div class="search-input position-relative">
+                            <i class="fas fa-search"></i>
+                            <input type="text" class="form-control" id="productSearch" 
+                                   data-translate="searchProduct" placeholder="البحث عن منتج، باركود، أو فئة...">
+                            <button class="btn btn-sm btn-outline-secondary search-clear" id="clearSearch" style="display: none;">
+                              <i class="fas fa-times"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="col-md-3">
+                          <select class="form-select" id="categoryFilter">
+                            <option value="" data-translate="allCategories">جميع الفئات</option>
+                            <option value="electronics">إلكترونيات</option>
+                            <option value="clothing">ملابس</option>
+                            <option value="food">طعام</option>
+                            <option value="books">كتب</option>
+                          </select>
+                        </div>
+                        <div class="col-md-3">
+                          <button class="btn btn-outline-primary w-100" onclick="posSystem.openBarcodeScanner()">
+                            <i class="fas fa-barcode"></i>
+                            <span data-translate="scanBarcode">مسح الباركود</span>
+                          </button>
+                        </div>
+                      </div>
+                      
+                      <!-- Advanced Filter Options -->
+                      <div class="advanced-filters mb-3">
+                        <div class="row">
+                          <div class="col-md-3">
+                            <select class="form-select form-select-sm" id="priceFilter">
+                              <option value="" data-translate="allPrices">جميع الأسعار</option>
+                              <option value="0-50">0 - 50 ر.س</option>
+                              <option value="50-100">50 - 100 ر.س</option>
+                              <option value="100-500">100 - 500 ر.س</option>
+                              <option value="500+">500+ ر.س</option>
+                            </select>
+                          </div>
+                          <div class="col-md-3">
+                            <select class="form-select form-select-sm" id="stockFilter">
+                              <option value="" data-translate="allStock">جميع المخزون</option>
+                              <option value="in-stock">متوفر</option>
+                              <option value="low-stock">مخزون منخفض</option>
+                              <option value="out-of-stock">غير متوفر</option>
+                            </select>
+                          </div>
+                          <div class="col-md-3">
+                            <select class="form-select form-select-sm" id="sortFilter">
+                              <option value="name-asc" data-translate="sortNameAsc">الاسم (أ-ي)</option>
+                              <option value="name-desc" data-translate="sortNameDesc">الاسم (ي-أ)</option>
+                              <option value="price-asc" data-translate="sortPriceAsc">السعر (منخفض-عالي)</option>
+                              <option value="price-desc" data-translate="sortPriceDesc">السعر (عالي-منخفض)</option>
+                            </select>
+                          </div>
+                          <div class="col-md-3">
+                            <button class="btn btn-outline-secondary btn-sm w-100" onclick="posSystem.resetFilters()">
+                              <i class="fas fa-undo"></i>
+                              <span data-translate="resetFilters">إعادة تعيين</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div class="category-filter" id="categoriesContainer">
+                        <!-- Categories will be loaded here -->
+                      </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions mb-3">
+                      <button class="btn btn-outline-primary btn-sm me-2" onclick="posSystem.showFavorites()">
+                        <i class="fas fa-star"></i>
+                        <span data-translate="favorites">المفضلة</span>
+                      </button>
+                      <button class="btn btn-outline-success btn-sm me-2" onclick="posSystem.showRecentProducts()">
+                        <i class="fas fa-clock"></i>
+                        <span data-translate="recent">الأحدث</span>
+                      </button>
+                      <button class="btn btn-outline-info btn-sm" onclick="posSystem.showLowStock()">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span data-translate="lowStock">مخزون منخفض</span>
+                      </button>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="row" id="productsContainer">
+                      <!-- Products will be loaded here -->
+                    </div>
+
+                    <!-- No Products Found -->
+                    <div class="no-products text-center py-5" id="noProductsFound" style="display: none;">
+                      <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                      <h5 class="text-muted" data-translate="noProductsFound">لم يتم العثور على منتجات</h5>
+                      <p class="text-muted" data-translate="tryDifferentSearch">جرب البحث بكلمات مختلفة</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cart Section -->
+                <div class="col-lg-4">
+                  <div class="pos-cart">
+                    <div class="card h-100">
+                      <div class="cart-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <h5 class="mb-0" data-translate="cart">السلة</h5>
+                          <button class="btn btn-sm btn-outline-danger" onclick="posSystem.clearCart()">
+                            <i class="fas fa-trash"></i>
+                            <span data-translate="clearCart">مسح السلة</span>
+                          </button>
+                        </div>
+                      </div>
+                      
+                      <div class="card-body d-flex flex-column">
+                        <!-- Cart Items -->
+                        <div class="cart-items flex-grow-1" id="cartItems">
+                          <div class="empty-cart text-center text-muted py-4">
+                            <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                            <p data-translate="emptyCart">السلة فارغة</p>
+                            <small data-translate="addProductsToCart">أضف منتجات لبدء البيع</small>
+                          </div>
+                        </div>
+
+                        <!-- Cart Actions -->
+                        <div class="cart-actions mb-3" id="cartActions" style="display: none;">
+                          <div class="row g-2">
+                            <div class="col-4">
+                              <button class="btn btn-outline-warning btn-sm w-100" onclick="posSystem.applyDiscount()">
+                                <i class="fas fa-percentage"></i>
+                                <span data-translate="discount">خصم</span>
+                              </button>
+                            </div>
+                            <div class="col-4">
+                              <button class="btn btn-outline-info btn-sm w-100" onclick="posSystem.addNote()">
+                                <i class="fas fa-sticky-note"></i>
+                                <span data-translate="note">ملاحظة</span>
+                              </button>
+                            </div>
+                            <div class="col-4">
+                              <button class="btn btn-outline-secondary btn-sm w-100" onclick="posSystem.toggleCalculator()">
+                                <i class="fas fa-calculator"></i>
+                                <span data-translate="calculator">حاسبة</span>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Integrated Calculator -->
+                        <div class="calculator-section mb-3" id="calculatorSection" style="display: none;">
+                          <div class="card bg-light">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                              <h6 class="mb-0" data-translate="calculator">حاسبة</h6>
+                              <button class="btn btn-sm btn-outline-secondary" onclick="posSystem.toggleCalculator()">
+                                <i class="fas fa-times"></i>
+                              </button>
+                            </div>
+                            <div class="card-body p-2">
+                              <div class="calculator-display mb-2">
+                                <input type="text" class="form-control text-end" id="calculatorDisplay" readonly value="0">
+                              </div>
+                              <div class="calculator-buttons">
+                                <div class="row g-1">
+                                  <div class="col-3"><button class="btn btn-outline-secondary btn-sm w-100" onclick="posSystem.calculator.clear()">C</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-secondary btn-sm w-100" onclick="posSystem.calculator.backspace()">←</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-secondary btn-sm w-100" onclick="posSystem.calculator.operation('/')">÷</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-secondary btn-sm w-100" onclick="posSystem.calculator.operation('*')">×</button></div>
+                                </div>
+                                <div class="row g-1 mt-1">
+                                  <div class="col-3"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.number('7')">7</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.number('8')">8</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.number('9')">9</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-secondary btn-sm w-100" onclick="posSystem.calculator.operation('-')">-</button></div>
+                                </div>
+                                <div class="row g-1 mt-1">
+                                  <div class="col-3"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.number('4')">4</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.number('5')">5</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.number('6')">6</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-secondary btn-sm w-100" onclick="posSystem.calculator.operation('+')">+</button></div>
+                                </div>
+                                <div class="row g-1 mt-1">
+                                  <div class="col-3"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.number('1')">1</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.number('2')">2</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.number('3')">3</button></div>
+                                  <div class="col-3 d-flex flex-column">
+                                    <button class="btn btn-primary btn-sm w-100 flex-fill" onclick="posSystem.calculator.equals()">=</button>
+                                  </div>
+                                </div>
+                                <div class="row g-1 mt-1">
+                                  <div class="col-6"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.number('0')">0</button></div>
+                                  <div class="col-3"><button class="btn btn-outline-dark btn-sm w-100" onclick="posSystem.calculator.decimal()">.</button></div>
+                                  <div class="col-3"><button class="btn btn-success btn-sm w-100" onclick="posSystem.calculator.useResult()" data-translate="use">استخدام</button></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Cart Summary -->
+                        <div class="cart-summary" id="cartSummary">
+                          <div class="summary-row">
+                            <span data-translate="subtotal">المجموع الفرعي</span>
+                            <span>0.00 ر.س</span>
+                          </div>
+                          <div class="summary-row">
+                            <span data-translate="tax">الضريبة (15%)</span>
+                            <span>0.00 ر.س</span>
+                          </div>
+                          <div class="summary-row">
+                            <span data-translate="discount">الخصم</span>
+                            <span>-0.00 ر.س</span>
+                          </div>
+                          <div class="summary-row total">
+                            <span data-translate="grandTotal">المجموع الإجمالي</span>
+                            <span>0.00 ر.س</span>
+                          </div>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <div class="checkout-section">
+                          <button class="btn btn-success btn-lg w-100 mb-2" onclick="posSystem.openPaymentModal()" id="checkoutBtn" disabled>
+                            <i class="fas fa-credit-card"></i>
+                            <span data-translate="processPayment">معالجة الدفع</span>
+                          </button>
+                          
+                          <!-- Enhanced Quick Payment Buttons -->
+                          <div class="quick-payment-buttons" id="quickPaymentButtons" style="display: none;">
+                            <div class="row g-1 mb-2">
+                              <div class="col-6">
+                                <button class="btn btn-success btn-sm w-100" onclick="posSystem.quickPayment('cash')">
+                                  <i class="fas fa-money-bill-wave"></i>
+                                  <small data-translate="cash">نقدي</small>
+                                </button>
+                              </div>
+                              <div class="col-6">
+                                <button class="btn btn-primary btn-sm w-100" onclick="posSystem.quickPayment('card')">
+                                  <i class="fas fa-credit-card"></i>
+                                  <small data-translate="card">بطاقة</small>
+                                </button>
+                              </div>
+                            </div>
+                            <div class="row g-1 mb-2">
+                              <div class="col-6">
+                                <button class="btn btn-info btn-sm w-100" onclick="posSystem.quickPayment('digital')">
+                                  <i class="fas fa-mobile-alt"></i>
+                                  <small data-translate="digital">رقمي</small>
+                                </button>
+                              </div>
+                              <div class="col-6">
+                                <button class="btn btn-warning btn-sm w-100" onclick="posSystem.quickPayment('bank')">
+                                  <i class="fas fa-university"></i>
+                                  <small data-translate="bank">بنكي</small>
+                                </button>
+                              </div>
+                            </div>
+                            <div class="row g-1">
+                              <div class="col-12">
+                                <button class="btn btn-outline-secondary btn-sm w-100" onclick="posSystem.quickPayment('mixed')">
+                                  <i class="fas fa-layer-group"></i>
+                                  <small data-translate="mixedPayment">دفع مختلط</small>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer no-print">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="copyright">
+              2024, POS System
+            </div>
+            <div class="text-center">
+              Created by Control A team
+            </div>
+            <div>
+              <span data-translate="version">الإصدار</span> 1.0.0
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="paymentModalLabel" data-translate="processPayment">معالجة الدفع</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6">
+                <h6 data-translate="paymentMethod">طريقة الدفع</h6>
+                <div class="payment-methods">
+                  <div class="payment-method active" data-method="cash" onclick="posSystem.selectPaymentMethod('cash')">
+                    <i class="fas fa-money-bill-wave text-success"></i>
+                    <div class="method-name" data-translate="cash">نقدي</div>
+                    <small class="text-muted">الدفع النقدي التقليدي</small>
+                  </div>
+                  <div class="payment-method" data-method="card" onclick="posSystem.selectPaymentMethod('card')">
+                    <i class="fas fa-credit-card text-primary"></i>
+                    <div class="method-name" data-translate="card">بطاقة ائتمان</div>
+                    <small class="text-muted">فيزا، ماستركارد، مدى</small>
+                  </div>
+                  <div class="payment-method" data-method="digital" onclick="posSystem.selectPaymentMethod('digital')">
+                    <i class="fas fa-mobile-alt text-info"></i>
+                    <div class="method-name" data-translate="digitalWallet">محفظة رقمية</div>
+                    <small class="text-muted">أبل باي، جوجل باي، STC Pay</small>
+                  </div>
+                  <div class="payment-method" data-method="bank" onclick="posSystem.selectPaymentMethod('bank')">
+                    <i class="fas fa-university text-warning"></i>
+                    <div class="method-name" data-translate="bankTransfer">تحويل بنكي</div>
+                    <small class="text-muted">تحويل مباشر من البنك</small>
+                  </div>
+                  <div class="payment-method" data-method="installment" onclick="posSystem.selectPaymentMethod('installment')">
+                    <i class="fas fa-calendar-alt text-secondary"></i>
+                    <div class="method-name" data-translate="installment">تقسيط</div>
+                    <small class="text-muted">دفع على أقساط</small>
+                  </div>
+                  <div class="payment-method" data-method="mixed" onclick="posSystem.selectPaymentMethod('mixed')">
+                    <i class="fas fa-layer-group text-dark"></i>
+                    <div class="method-name" data-translate="mixedPayment">دفع مختلط</div>
+                    <small class="text-muted">أكثر من طريقة دفع</small>
+                  </div>
+                </div>
+
+                <!-- Cash Payment Fields -->
+                <div id="cashFields">
+                  <div class="mb-3">
+                    <label for="amountPaid" class="form-label" data-translate="amountPaid">المبلغ المدفوع</label>
+                    <input type="number" class="form-control" id="amountPaid" step="0.01" 
+                           onchange="posSystem.calculateChange()">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label" data-translate="change">الباقي</label>
+                    <div class="form-control-plaintext fw-bold" id="changeAmount">0.00 ر.س</div>
+                  </div>
+                </div>
+
+                <!-- Card Payment Fields -->
+                <div id="cardFields" style="display: none;">
+                  <div class="mb-3">
+                    <label for="cardNumber" class="form-label" data-translate="cardNumber">رقم البطاقة</label>
+                    <input type="text" class="form-control" id="cardNumber" placeholder="**** **** **** ****">
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <h6 data-translate="orderSummary">ملخص الطلب</h6>
+                <div class="card">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                      <span data-translate="total">المجموع</span>
+                      <span id="paymentTotal" class="fw-bold">0.00 ر.س</span>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="printReceipt" checked>
+                      <label class="form-check-label" for="printReceipt" data-translate="printReceipt">
+                        طباعة الفاتورة
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+            <button type="button" class="btn btn-success" onclick="posSystem.processPayment()">
+              <i class="fas fa-check"></i>
+              <span data-translate="completePayment">إتمام الدفع</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Selection Modal -->
+    <div class="modal fade" id="customerModal" tabindex="-1" aria-labelledby="customerModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="customerModalLabel" data-translate="selectCustomer">اختر عميل</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row mb-3">
+              <div class="col-md-8">
+                <input type="text" class="form-control" id="customerSearch" placeholder="البحث عن عميل..." data-translate="searchCustomer">
+              </div>
+              <div class="col-md-4">
+                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#addCustomerModal">
+                  <i class="fas fa-user-plus"></i>
+                  <span data-translate="addNewCustomer">إضافة عميل جديد</span>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Walk-in Customer Option -->
+            <div class="mb-3">
+              <div class="card border-primary">
+                <div class="card-body">
+                  <div class="d-flex align-items-center">
+                    <i class="fas fa-walking fa-2x text-primary me-3"></i>
+                    <div class="flex-grow-1">
+                      <h6 class="mb-1" data-translate="walkInCustomer">عميل عادي</h6>
+                      <small class="text-muted" data-translate="walkInDescription">عميل بدون حساب</small>
+                    </div>
+                    <button class="btn btn-outline-primary" onclick="posSystem.selectWalkInCustomer()">
+                      <span data-translate="select">اختر</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="customer-list" id="customerList">
+              <!-- Customers will be loaded here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div class="modal fade" id="addCustomerModal" tabindex="-1" aria-labelledby="addCustomerModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addCustomerModalLabel" data-translate="addNewCustomer">إضافة عميل جديد</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="addCustomerForm">
+              <div class="mb-3">
+                <label for="customerName" class="form-label" data-translate="customerName">اسم العميل</label>
+                <input type="text" class="form-control" id="customerName" required>
+              </div>
+              <div class="mb-3">
+                <label for="customerPhone" class="form-label" data-translate="phoneNumber">رقم الهاتف</label>
+                <input type="tel" class="form-control" id="customerPhone" required>
+              </div>
+              <div class="mb-3">
+                <label for="customerEmail" class="form-label" data-translate="email">البريد الإلكتروني</label>
+                <input type="email" class="form-control" id="customerEmail">
+              </div>
+              <div class="mb-3">
+                <label for="customerAddress" class="form-label" data-translate="address">العنوان</label>
+                <textarea class="form-control" id="customerAddress" rows="2"></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+            <button type="button" class="btn btn-primary" onclick="posSystem.addNewCustomer()">
+              <i class="fas fa-save"></i>
+              <span data-translate="save">حفظ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discount Modal -->
+    <div class="modal fade" id="discountModal" tabindex="-1" aria-labelledby="discountModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="discountModalLabel" data-translate="applyDiscount">تطبيق خصم</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label" data-translate="discountType">نوع الخصم</label>
+              <div class="btn-group w-100" role="group">
+                <input type="radio" class="btn-check" name="discountType" id="percentageDiscount" value="percentage" checked>
+                <label class="btn btn-outline-primary" for="percentageDiscount" data-translate="percentage">نسبة مئوية</label>
+                
+                <input type="radio" class="btn-check" name="discountType" id="fixedDiscount" value="fixed">
+                <label class="btn btn-outline-primary" for="fixedDiscount" data-translate="fixedAmount">مبلغ ثابت</label>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="discountValue" class="form-label" data-translate="discountValue">قيمة الخصم</label>
+              <input type="number" class="form-control" id="discountValue" min="0" step="0.01">
+            </div>
+            <div class="mb-3">
+              <label for="discountReason" class="form-label" data-translate="reason">السبب (اختياري)</label>
+              <input type="text" class="form-control" id="discountReason">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+            <button type="button" class="btn btn-success" onclick="posSystem.applyDiscountValue()">
+              <i class="fas fa-check"></i>
+              <span data-translate="apply">تطبيق</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barcode Scanner Modal -->
+    <div class="modal fade" id="barcodeModal" tabindex="-1" aria-labelledby="barcodeModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="barcodeModalLabel" data-translate="scanBarcode">مسح الباركود</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body text-center">
+            <div class="scanner-animation mb-3">
+              <i class="fas fa-barcode fa-4x text-primary"></i>
+              <div class="scanner-line"></div>
+            </div>
+            <p data-translate="scanInstruction">امسح الباركود أو أدخله يدوياً</p>
+            <div class="mb-3">
+              <input type="text" class="form-control form-control-lg text-center" id="barcodeInput" 
+                     placeholder="أدخل الباركود..." data-translate="enterBarcode">
+            </div>
+            <div class="d-grid gap-2">
+              <button class="btn btn-primary" onclick="posSystem.searchByBarcode()">
+                <i class="fas fa-search"></i>
+                <span data-translate="search">بحث</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Toggle -->
+    <div class="keyboard-shortcuts-toggle">
+      <button class="btn btn-sm btn-outline-info" onclick="toggleKeyboardShortcuts()" title="اختصارات لوحة المفاتيح">
+        <i class="fas fa-keyboard"></i>
+      </button>
+    </div>
+
+    <!-- Keyboard Shortcuts Info -->
+    <div class="keyboard-shortcuts" id="keyboardShortcuts">
+      <h6><i class="fas fa-keyboard"></i> اختصارات لوحة المفاتيح</h6>
+      <div class="shortcut">
+        <span>فتح ماسح الباركود</span>
+        <span class="key">Ctrl + B</span>
+      </div>
+      <div class="shortcut">
+        <span>معالجة الدفع</span>
+        <span class="key">F1</span>
+      </div>
+      <div class="shortcut">
+        <span><span data-translate="clearCart">مسح السلة</span></span>
+        <span class="key">F2</span>
+      </div>
+      <div class="shortcut">
+        <span>البحث</span>
+        <span class="key">Ctrl + F</span>
+      </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="notifications-container" id="notificationsContainer">
+      <!-- Notifications will appear here -->
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="loading-spinner"></div>
+    </div>
+
+    <!--   Core JS Files   -->
+    <script src="assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Sweet Alert -->
+    <script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="assets/js/kaiadmin.min.js"></script>
+
+    <!-- i18n and POS System -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/pos-system.js"></script>
+
+
+
+    <script>
+      // Initialize categories when page loads
+      document.addEventListener('DOMContentLoaded', function() {
+        if (window.posSystem) {
+          posSystem.renderCategories();
+        }
+        
+        // Initialize time display
+        updateTimeDisplay();
+        setInterval(updateTimeDisplay, 1000); // Update every second
+      });
+      
+      // Update time and date display
+      function updateTimeDisplay() {
+        const now = new Date();
+        const timeElement = document.getElementById('currentTime');
+        const dateElement = document.getElementById('currentDate');
+        
+        if (timeElement && dateElement) {
+          // Format time (24-hour format)
+          const timeString = now.toLocaleTimeString('ar-SA', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          
+          // Format date
+          const dateString = now.toLocaleDateString('ar-SA', {
+            weekday: 'short',
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+          });
+          
+          timeElement.textContent = timeString;
+          dateElement.textContent = dateString;
+        }
+      }
+
+      // Toggle keyboard shortcuts display
+      function toggleKeyboardShortcuts() {
+        const shortcuts = document.getElementById('keyboardShortcuts');
+        shortcuts.classList.toggle('show');
+        
+        // Auto hide after 5 seconds
+        if (shortcuts.classList.contains('show')) {
+          setTimeout(() => {
+            shortcuts.classList.remove('show');
+          }, 5000);
+        }
+      }
+
+      // Enhanced keyboard shortcuts
+      document.addEventListener('keydown', function(e) {
+        // Ctrl + F for search focus
+        if (e.ctrlKey && e.key === 'f') {
+          e.preventDefault();
+          const searchInput = document.getElementById('productSearch');
+          if (searchInput) {
+            searchInput.focus();
+          }
+        }
+        
+        // ESC to close modals
+        if (e.key === 'Escape') {
+          const modals = document.querySelectorAll('.modal.show');
+          modals.forEach(modal => {
+            const modalInstance = bootstrap.Modal.getInstance(modal);
+            if (modalInstance) {
+              modalInstance.hide();
+            }
+          });
+        }
+      });
+
+      // Add visual feedback for cart updates
+      function animateCartUpdate() {
+        const cartSection = document.querySelector('.pos-cart');
+        if (cartSection) {
+          cartSection.classList.add('cart-bounce');
+          setTimeout(() => {
+            cartSection.classList.remove('cart-bounce');
+          }, 600);
+        }
+      }
+
+      // Auto-save cart to localStorage
+      setInterval(() => {
+        if (window.posSystem && posSystem.cart.length > 0) {
+          localStorage.setItem('pos_temp_cart', JSON.stringify(posSystem.cart));
+        }
+      }, 30000); // Save every 30 seconds
+    </script>
+  </body>
+</html>

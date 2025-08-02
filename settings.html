@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title data-translate="settings">الإعدادات - POS System</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="assets/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="assets/css/pos-custom.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header" data-background-color="dark">
+            <span class="sidebar-title" style="font-size:1.35rem;font-weight:bold;letter-spacing:0.5px;color:#fff;padding-left:8px;">POS System</span>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+            <button class="topbar-toggler more">
+              <i class="gg-more-vertical-alt"></i>
+            </button>
+          </div>
+          <!-- End Logo Header -->
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="index.html">
+                  <i class="fas fa-home"></i>
+                  <p data-translate="dashboard">لوحة التحكم</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="pos.html">
+                  <i class="fas fa-cash-register"></i>
+                  <p data-translate="pos">نقطة البيع</p>
+                </a>
+              </li>
+              <li class="nav-section">
+                <span class="sidebar-mini-icon">
+                  <i class="fa fa-ellipsis-h"></i>
+                </span>
+                <h4 class="text-section" data-translate="posModules">وحدات نقطة البيع</h4>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#products">
+                  <i class="fas fa-box"></i>
+                  <p data-translate="products">المنتجات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="products">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="products.html">
+                        <span class="sub-item" data-translate="allProducts">جميع المنتجات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="add-product.html">
+                        <span class="sub-item" data-translate="addProduct">إضافة منتج</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="categories.html">
+                        <span class="sub-item" data-translate="categories">الفئات</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#inventory">
+                  <i class="fas fa-warehouse"></i>
+                  <p data-translate="inventory">المخزون</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="inventory">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="inventory.html">
+                        <span class="sub-item" data-translate="stockLevels">مستويات المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="low-stock.html">
+                        <span class="sub-item" data-translate="lowStock">مخزون منخفض</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#sales">
+                  <i class="fas fa-chart-line"></i>
+                  <p data-translate="sales">المبيعات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="sales">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-history.html">
+                        <span class="sub-item" data-translate="salesHistory">تاريخ المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="invoices.html">
+                        <span class="sub-item" data-translate="invoices">الفواتير</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="customers.html">
+                  <i class="fas fa-users"></i>
+                  <p data-translate="customers">العملاء</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#reports">
+                  <i class="fas fa-chart-bar"></i>
+                  <p data-translate="reports">التقارير</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="reports">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-report.html">
+                        <span class="sub-item" data-translate="salesReport">تقرير المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="inventory-report.html">
+                        <span class="sub-item" data-translate="inventoryReport">تقرير المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="customer-report.html">
+                        <span class="sub-item" data-translate="customerReport">تقرير العملاء</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item active">
+                <a href="settings.html">
+                  <i class="fas fa-cog"></i>
+                  <p data-translate="settings">الإعدادات</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- Logo Header -->
+            <div class="logo-header" data-background-color="dark">
+              <a href="index.html" class="logo">
+                <img
+                  src="assets/img/kaiadmin/logo_light.svg"
+                  alt="navbar brand"
+                  class="navbar-brand"
+                  height="20"
+                />
+              </a>
+              <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                  <i class="gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                  <i class="gg-menu-left"></i>
+                </button>
+              </div>
+              <button class="topbar-toggler more">
+                <i class="gg-more-vertical-alt"></i>
+              </button>
+            </div>
+            <!-- End Logo Header -->
+          </div>
+          <!-- Navbar Header -->
+          <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+            <div class="container-fluid">
+              <div class="d-flex align-items-center">
+                <h3 class="fw-bold mb-0" data-translate="settings">الإعدادات</h3>
+              </div>
+
+              <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+
+                <li class="nav-item">
+                  <a href="pos.html" class="btn btn-success">
+                    <i class="fas fa-cash-register"></i>
+                    <span data-translate="openPOS">فتح نقطة البيع</span>
+                  </a>
+                </li>
+                <li class="nav-item topbar-user dropdown hidden-caret ms-3">
+                  <a
+                    class="dropdown-toggle profile-pic"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    aria-expanded="false"
+                  >
+                    <div class="avatar-sm">
+                      <img
+                        src="assets/img/profile.jpg"
+                        alt="..."
+                        class="avatar-img rounded-circle"
+                      />
+                    </div>
+                    <span class="profile-username">
+                      <span class="op-7" data-translate="hi">مرحبا</span>,
+                      <span class="fw-bold" data-translate="admin">Admin</span>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-user animated fadeIn">
+                    <div class="dropdown-user-scroll scrollbar-outer">
+                      <li>
+                        <div class="user-box">
+                          <div class="avatar-lg">
+                            <img
+                              src="assets/img/profile.jpg"
+                              alt="image profile"
+                              class="avatar-img rounded"
+                            />
+                          </div>
+                          <div class="u-text">
+                            <h4 data-translate="admin">Admin</h4>
+                            <p class="text-muted" data-translate="adminEmail">admin@pos.com</p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="myProfile">ملفي الشخصي</a>
+                        <a class="dropdown-item" href="#" data-translate="settings">الإعدادات</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="logout">تسجيل الخروج</a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- End Navbar -->
+        </div>
+        <br>
+        <br>
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+              <div>
+                <h3 class="fw-bold mb-3" data-translate="settings">الإعدادات</h3>
+                <h6 class="op-7 mb-2" data-translate="systemSettings">إعدادات النظام والتخصيص</h6>
+              </div>
+            </div>
+
+            <div class="row">
+              <!-- General Settings -->
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">
+                      <i class="fas fa-cog me-2"></i>
+                      <span data-translate="generalSettings">إعدادات عامة</span>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <form id="generalSettingsForm">
+                      <div class="form-group">
+                        <label for="storeName" data-translate="storeName">اسم المتجر</label>
+                        <input type="text" class="form-control" id="storeName" value="نظام نقطة البيع">
+                      </div>
+                      <div class="form-group">
+                        <label for="storeAddress" data-translate="storeAddress">عنوان المتجر</label>
+                        <textarea class="form-control" id="storeAddress" rows="3">الرياض، المملكة العربية السعودية</textarea>
+                      </div>
+                      <div class="form-group">
+                        <label for="storePhone" data-translate="storePhone">هاتف المتجر</label>
+                        <input type="tel" class="form-control" id="storePhone" value="+966501234567">
+                      </div>
+                      <div class="form-group">
+                        <label for="storeEmail" data-translate="storeEmail">بريد المتجر الإلكتروني</label>
+                        <input type="email" class="form-control" id="storeEmail" value="info@posstore.com">
+                      </div>
+                      <div class="form-group">
+                        <label for="currency" data-translate="currency">العملة</label>
+                        <select class="form-control" id="currency">
+                          <option value="SAR" selected>ريال سعودي (ر.س)</option>
+                          <option value="USD">دولار أمريكي ($)</option>
+                          <option value="EUR">يورو (€)</option>
+                          <option value="AED">درهم إماراتي (د.إ)</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="defaultLanguage" data-translate="defaultLanguage">اللغة الافتراضية</label>
+                        <select class="form-control" id="defaultLanguage">
+                          <option value="ar" selected>العربية</option>
+                          <option value="en">English</option>
+                        </select>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tax Settings -->
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">
+                      <i class="fas fa-percentage me-2"></i>
+                      <span data-translate="taxSettings">إعدادات الضرائب</span>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <form id="taxSettingsForm">
+                      <div class="form-group">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="enableTax" checked>
+                          <label class="form-check-label" for="enableTax" data-translate="enableTax">
+                            تفعيل الضرائب
+                          </label>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="taxRate" data-translate="taxRate">معدل الضريبة (%)</label>
+                        <input type="number" class="form-control" id="taxRate" value="15" min="0" max="100" step="0.01">
+                      </div>
+                      <div class="form-group">
+                        <label for="taxNumber" data-translate="taxNumber">الرقم الضريبي</label>
+                        <input type="text" class="form-control" id="taxNumber" value="123456789012345">
+                      </div>
+                      <div class="form-group">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="taxIncluded">
+                          <label class="form-check-label" for="taxIncluded" data-translate="taxIncluded">
+                            الضريبة مشمولة في السعر
+                          </label>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mt-4">
+              <!-- Receipt Settings -->
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">
+                      <i class="fas fa-receipt me-2"></i>
+                      <span data-translate="receiptSettings">إعدادات الفاتورة</span>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <form id="receiptSettingsForm">
+                      <div class="form-group">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="autoPrint" checked>
+                          <label class="form-check-label" for="autoPrint" data-translate="autoPrint">
+                            طباعة تلقائية للفاتورة
+                          </label>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="receiptHeader" data-translate="receiptHeader">رأس الفاتورة</label>
+                        <textarea class="form-control" id="receiptHeader" rows="3">مرحباً بكم في متجرنا
+شكراً لتسوقكم معنا</textarea>
+                      </div>
+                      <div class="form-group">
+                        <label for="receiptFooter" data-translate="receiptFooter">ذيل الفاتورة</label>
+                        <textarea class="form-control" id="receiptFooter" rows="3">نتطلع لزيارتكم مرة أخرى
+للاستفسارات: +966501234567</textarea>
+                      </div>
+                      <div class="form-group">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="showBarcode" checked>
+                          <label class="form-check-label" for="showBarcode" data-translate="showBarcode">
+                            إظهار الباركود في الفاتورة
+                          </label>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="showLogo" checked>
+                          <label class="form-check-label" for="showLogo" data-translate="showLogo">
+                            إظهار الشعار في الفاتورة
+                          </label>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Loyalty Settings -->
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">
+                      <i class="fas fa-star me-2"></i>
+                      <span data-translate="loyaltySettings">إعدادات الولاء</span>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <form id="loyaltySettingsForm">
+                      <div class="form-group">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="enableLoyalty" checked>
+                          <label class="form-check-label" for="enableLoyalty" data-translate="enableLoyalty">
+                            تفعيل برنامج الولاء
+                          </label>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="pointsPerRiyal" data-translate="pointsPerRiyal">النقاط لكل ريال</label>
+                        <input type="number" class="form-control" id="pointsPerRiyal" value="1" min="0" step="0.1">
+                      </div>
+                      <div class="form-group">
+                        <label for="pointValue" data-translate="pointValue">قيمة النقطة (ريال)</label>
+                        <input type="number" class="form-control" id="pointValue" value="0.01" min="0" step="0.01">
+                      </div>
+                      <div class="form-group">
+                        <label for="minPointsRedeem" data-translate="minPointsRedeem">الحد الأدنى لاستخدام النقاط</label>
+                        <input type="number" class="form-control" id="minPointsRedeem" value="100" min="1">
+                      </div>
+                      <div class="form-group">
+                        <label for="maxPointsRedeem" data-translate="maxPointsRedeem">الحد الأقصى لاستخدام النقاط (%)</label>
+                        <input type="number" class="form-control" id="maxPointsRedeem" value="50" min="1" max="100">
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mt-4">
+              <!-- Notification Settings -->
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">
+                      <i class="fas fa-bell me-2"></i>
+                      <span data-translate="notificationSettings">إعدادات التنبيهات</span>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <form id="notificationSettingsForm">
+                      <div class="form-group">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="lowStockAlert" checked>
+                          <label class="form-check-label" for="lowStockAlert" data-translate="lowStockAlert">
+                            تنبيه المخزون المنخفض
+                          </label>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="dailySalesReport" checked>
+                          <label class="form-check-label" for="dailySalesReport" data-translate="dailySalesReport">
+                            تقرير المبيعات اليومي
+                          </label>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="systemUpdates">
+                          <label class="form-check-label" for="systemUpdates" data-translate="systemUpdates">
+                            تحديثات النظام
+                          </label>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="notificationEmail" data-translate="notificationEmail">بريد التنبيهات</label>
+                        <input type="email" class="form-control" id="notificationEmail" value="admin@posstore.com">
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Backup Settings -->
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">
+                      <i class="fas fa-database me-2"></i>
+                      <span data-translate="backupSettings">إعدادات النسخ الاحتياطي</span>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="form-group">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="autoBackup" checked>
+                        <label class="form-check-label" for="autoBackup" data-translate="autoBackup">
+                          نسخ احتياطي تلقائي
+                        </label>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label for="backupFrequency" data-translate="backupFrequency">تكرار النسخ الاحتياطي</label>
+                      <select class="form-control" id="backupFrequency">
+                        <option value="daily" selected>يومي</option>
+                        <option value="weekly">أسبوعي</option>
+                        <option value="monthly">شهري</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <button type="button" class="btn btn-info btn-block" onclick="createBackup()">
+                        <i class="fas fa-download"></i>
+                        <span data-translate="createBackup">إنشاء نسخة احتياطية</span>
+                      </button>
+                    </div>
+                    <div class="form-group">
+                      <label for="restoreBackup" data-translate="restoreBackup">استعادة نسخة احتياطية</label>
+                      <input type="file" class="form-control" id="restoreBackup" accept=".json">
+                    </div>
+                    <div class="form-group">
+                      <button type="button" class="btn btn-warning btn-block" onclick="clearAllData()">
+                        <i class="fas fa-trash"></i>
+                        <span data-translate="clearAllData">مسح جميع البيانات</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Save Settings Button -->
+            <div class="row mt-4">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-body text-center">
+                    <button type="button" class="btn btn-success btn-lg me-3" onclick="saveAllSettings()">
+                      <i class="fas fa-save"></i>
+                      <span data-translate="saveSettings">حفظ الإعدادات</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-lg" onclick="resetSettings()">
+                      <i class="fas fa-undo"></i>
+                      <span data-translate="resetSettings">إعادة تعيين</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer no-print">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="copyright">
+              2024, POS System
+            </div>
+            <div class="text-center">
+              Created by Control A team
+            </div>
+            <div>
+              <span data-translate="version">الإصدار</span> 1.0.0
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!--   Core JS Files   -->
+    <script src="assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Sweet Alert -->
+    <script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="assets/js/kaiadmin.min.js"></script>
+
+    <!-- i18n and Settings System -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/settings-system.js"></script>
+
+    <script>
+      // Initialize settings system on page load
+      document.addEventListener('DOMContentLoaded', function() {
+        if (window.settingsSystem) {
+          settingsSystem.init();
+        }
+      });
+    </script>
+  </body>
+</html>

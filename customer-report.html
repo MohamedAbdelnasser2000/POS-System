@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title data-translate="customerReport">تقرير العملاء - POS System</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="assets/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="assets/css/pos-custom.css" />
+    
+    <!-- Chart.js -->
+    <script src="assets/js/plugin/chart.js/chart.min.js"></script>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header" data-background-color="dark">
+            <div class="logo pos-system-text" style="font-size:1.35rem;font-weight:700;letter-spacing:1px;color:#fff;padding-left:8px;">POS System</div>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+            <button class="topbar-toggler more">
+              <i class="gg-more-vertical-alt"></i>
+            </button>
+          </div>
+          <!-- End Logo Header -->
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="index.html">
+                  <i class="fas fa-home"></i>
+                  <p data-translate="dashboard">لوحة التحكم</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="pos.html">
+                  <i class="fas fa-cash-register"></i>
+                  <p data-translate="pos">نقطة البيع</p>
+                </a>
+              </li>
+              <li class="nav-section">
+                <span class="sidebar-mini-icon">
+                  <i class="fa fa-ellipsis-h"></i>
+                </span>
+                <h4 class="text-section" data-translate="posModules">وحدات نقطة البيع</h4>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#products">
+                  <i class="fas fa-box"></i>
+                  <p data-translate="products">المنتجات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="products">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="products.html">
+                        <span class="sub-item" data-translate="allProducts">جميع المنتجات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="add-product.html">
+                        <span class="sub-item" data-translate="addProduct">إضافة منتج</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="categories.html">
+                        <span class="sub-item" data-translate="categories">الفئات</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#inventory">
+                  <i class="fas fa-warehouse"></i>
+                  <p data-translate="inventory">المخزون</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="inventory">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="inventory.html">
+                        <span class="sub-item" data-translate="stockLevels">مستويات المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="low-stock.html">
+                        <span class="sub-item" data-translate="lowStock">مخزون منخفض</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#sales">
+                  <i class="fas fa-chart-line"></i>
+                  <p data-translate="sales">المبيعات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="sales">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-history.html">
+                        <span class="sub-item" data-translate="salesHistory">تاريخ المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="invoices.html">
+                        <span class="sub-item" data-translate="invoices">الفواتير</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="customers.html">
+                  <i class="fas fa-users"></i>
+                  <p data-translate="customers">العملاء</p>
+                </a>
+              </li>
+              <li class="nav-item active">
+                <a data-bs-toggle="collapse" href="#reports" class="collapsed" aria-expanded="true">
+                  <i class="fas fa-chart-bar"></i>
+                  <p data-translate="reports">التقارير</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse show" id="reports">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-report.html">
+                        <span class="sub-item" data-translate="salesReport">تقرير المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="inventory-report.html">
+                        <span class="sub-item" data-translate="inventoryReport">تقرير المخزون</span>
+                      </a>
+                    </li>
+                    <li class="active">
+                      <a href="customer-report.html">
+                        <span class="sub-item" data-translate="customerReport">تقرير العملاء</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="settings.html">
+                  <i class="fas fa-cog"></i>
+                  <p data-translate="settings">الإعدادات</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- Logo Header -->
+            <div class="logo-header" data-background-color="dark">
+              <a href="index.html" class="logo">
+                <img
+                  src="assets/img/kaiadmin/logo_light.svg"
+                  alt="navbar brand"
+                  class="navbar-brand"
+                  height="20"
+                />
+              </a>
+              <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                  <i class="gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                  <i class="gg-menu-left"></i>
+                </button>
+              </div>
+              <button class="topbar-toggler more">
+                <i class="gg-more-vertical-alt"></i>
+              </button>
+            </div>
+            <!-- End Logo Header -->
+          </div>
+          <!-- Navbar Header -->
+          <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+            <div class="container-fluid">
+              <div class="d-flex align-items-center">
+                <h3 class="fw-bold mb-0" data-translate="customerReport">تقرير العملاء</h3>
+              </div>
+
+              <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+
+                <li class="nav-item">
+                  <a href="pos.html" class="btn btn-success">
+                    <i class="fas fa-cash-register"></i>
+                    <span data-translate="openPOS">فتح نقطة البيع</span>
+                  </a>
+                </li>
+                <li class="nav-item topbar-user dropdown hidden-caret ms-3">
+                  <a
+                    class="dropdown-toggle profile-pic"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    aria-expanded="false"
+                  >
+                    <div class="avatar-sm">
+                      <img
+                        src="assets/img/profile.jpg"
+                        alt="..."
+                        class="avatar-img rounded-circle"
+                      />
+                    </div>
+                    <span class="profile-username">
+                      <span class="op-7">Hi,</span>
+                      <span class="fw-bold">Admin</span>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-user animated fadeIn">
+                    <div class="dropdown-user-scroll scrollbar-outer">
+                      <li>
+                        <div class="user-box">
+                          <div class="avatar-lg">
+                            <img
+                              src="assets/img/profile.jpg"
+                              alt="image profile"
+                              class="avatar-img rounded"
+                            />
+                          </div>
+                          <div class="u-text">
+                            <h4>Admin</h4>
+                            <p class="text-muted">admin@pos.com</p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="myProfile">ملفي الشخصي</a>
+                        <a class="dropdown-item" href="#" data-translate="settings">الإعدادات</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="logout">تسجيل الخروج</a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- End Navbar -->
+        </div>
+        <br>
+        <br>
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+              <div>
+                <h3 class="fw-bold mb-3" data-translate="customerReport">تقرير العملاء</h3>
+                <h6 class="op-7 mb-2" data-translate="customerReportDesc">تحليل شامل لبيانات العملاء وسلوكهم الشرائي</h6>
+              </div>
+              <div class="ms-md-auto py-2 py-md-0">
+                <button class="btn btn-warning btn-round" onclick="refreshReport()">
+                  <i class="fas fa-sync-alt"></i>
+                  <span data-translate="refresh">تحديث</span>
+                </button>
+                <button class="btn btn-primary btn-round" onclick="exportReport()">
+                  <i class="fas fa-download"></i>
+                  <span data-translate="export">تصدير</span>
+                </button>
+                <button class="btn btn-info btn-round no-print" onclick="printReport()">
+                  <i class="fas fa-print"></i>
+                  <span data-translate="print">طباعة</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Report Filters -->
+            <div class="row no-print">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="d-flex align-items-center">
+                      <h4 class="card-title" data-translate="reportFilters">مرشحات التقرير</h4>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-3">
+                        <div class="form-group">
+                          <label for="dateFromFilter" data-translate="dateFrom">من تاريخ</label>
+                          <input type="date" class="form-control" id="dateFromFilter" onchange="applyFilters()">
+                        </div>
+                      </div>
+                      <div class="col-md-3">
+                        <div class="form-group">
+                          <label for="dateToFilter" data-translate="dateTo">إلى تاريخ</label>
+                          <input type="date" class="form-control" id="dateToFilter" onchange="applyFilters()">
+                        </div>
+                      </div>
+                      <div class="col-md-3">
+                        <div class="form-group">
+                          <label for="customerTypeFilter" data-translate="customerType">نوع العميل</label>
+                          <select class="form-control" id="customerTypeFilter" onchange="applyFilters()">
+                            <option value="all">جميع الأنواع</option>
+                            <option value="vip">عميل مميز</option>
+                            <option value="regular">عميل عادي</option>
+                            <option value="new">عميل جديد</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-3">
+                        <div class="form-group">
+                          <label for="sortBy" data-translate="sortBy">ترتيب حسب</label>
+                          <select class="form-control" id="sortBy" onchange="sortCustomers()">
+                            <option value="total_desc">إجمالي المشتريات (عالي-منخفض)</option>
+                            <option value="total_asc">إجمالي المشتريات (منخفض-عالي)</option>
+                            <option value="visits_desc">عدد الزيارات (عالي-منخفض)</option>
+                            <option value="name_asc">الاسم (أ-ي)</option>
+                            <option value="last_visit_desc">آخر زيارة (الأحدث)</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Summary -->
+            <div class="row">
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-primary bubble-shadow-small">
+                          <i class="fas fa-users"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="totalCustomers">إجمالي العملاء</p>
+                          <h4 class="card-title" id="totalCustomers">1,247</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-success bubble-shadow-small">
+                          <i class="fas fa-user-plus"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="newCustomers">عملاء جدد</p>
+                          <h4 class="card-title" id="newCustomers">89</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-warning bubble-shadow-small">
+                          <i class="fas fa-star"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="vipCustomers">عملاء مميزون</p>
+                          <h4 class="card-title" id="vipCustomers">156</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-info bubble-shadow-small">
+                          <i class="fas fa-dollar-sign"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="avgOrderValue">متوسط قيمة الطلب</p>
+                          <h4 class="card-title" id="avgOrderValue">389 ر.س</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Behavior Stats -->
+            <div class="row">
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-secondary bubble-shadow-small">
+                          <i class="fas fa-shopping-cart"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="totalOrders">إجمالي الطلبات</p>
+                          <h4 class="card-title" id="totalOrders">3,456</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-primary bubble-shadow-small">
+                          <i class="fas fa-redo"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="repeatCustomers">عملاء متكررون</p>
+                          <h4 class="card-title" id="repeatCustomers">67%</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-success bubble-shadow-small">
+                          <i class="fas fa-chart-line"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="customerGrowth">نمو العملاء</p>
+                          <h4 class="card-title" id="customerGrowth">+12.5%</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-warning bubble-shadow-small">
+                          <i class="fas fa-clock"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="avgVisitFreq">متوسط تكرار الزيارة</p>
+                          <h4 class="card-title" id="avgVisitFreq">2.8 مرة/شهر</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title" data-translate="customersByType">العملاء حسب النوع</div>
+                  </div>
+                  <div class="card-body">
+                    <div class="chart-container">
+                      <canvas id="customerTypeChart" style="width: 50%; height: 50%"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title" data-translate="customerGrowthTrend">اتجاه نمو العملاء</div>
+                  </div>
+                  <div class="card-body">
+                    <div class="chart-container">
+                      <canvas id="customerGrowthChart" style="width: 50%; height: 50%"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Customers and Recent Activity -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title" data-translate="topCustomers">أفضل العملاء</div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-hover">
+                        <thead>
+                          <tr>
+                            <th data-translate="customer">العميل</th>
+                            <th data-translate="totalSpent">إجمالي المشتريات</th>
+                            <th data-translate="orders">الطلبات</th>
+                            <th data-translate="type">النوع</th>
+                          </tr>
+                        </thead>
+                        <tbody id="topCustomersTable">
+                          <!-- Top customers will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title" data-translate="recentActivity">النشاط الأخير</div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-hover">
+                        <thead>
+                          <tr>
+                            <th data-translate="customer">العميل</th>
+                            <th data-translate="lastVisit">آخر زيارة</th>
+                            <th data-translate="amount">المبلغ</th>
+                            <th data-translate="status">الحالة</th>
+                          </tr>
+                        </thead>
+                        <tbody id="recentActivityTable">
+                          <!-- Recent activity will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Customer Table -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="d-flex align-items-center">
+                      <h4 class="card-title" data-translate="customerDetails">تفاصيل العملاء</h4>
+                      <div class="ms-auto">
+                        <div class="input-group">
+                          <input type="text" class="form-control" id="searchCustomers" 
+                                 data-translate="searchCustomers" placeholder="البحث في العملاء...">
+                          <div class="input-group-append">
+                            <button class="btn btn-search pe-1">
+                              <i class="fa fa-search search-icon"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table id="customersTable" class="display table table-striped table-hover">
+                        <thead>
+                          <tr>
+                            <th data-translate="customer">العميل</th>
+                            <th data-translate="phone">الهاتف</th>
+                            <th data-translate="totalSpent">إجمالي المشتريات</th>
+                            <th data-translate="orders">عدد الطلبات</th>
+                            <th data-translate="avgOrder">متوسط الطلب</th>
+                            <th data-translate="lastVisit">آخر زيارة</th>
+                            <th data-translate="type">النوع</th>
+                            <th data-translate="actions">الإجراءات</th>
+                          </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                          <!-- Customer details will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer no-print">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="copyright">
+              2024, POS System
+            </div>
+            <div class="text-center">
+              Created by Control A team
+            </div>
+            <div>
+              <span data-translate="version">الإصدار</span> 1.0.0
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div class="modal fade" id="customerDetailsModal" tabindex="-1" aria-labelledby="customerDetailsModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="customerDetailsModalLabel" data-translate="customerDetails">تفاصيل العميل</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="customerDetailsContent">
+            <!-- Customer details will be loaded here -->
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="close">إغلاق</button>
+            <button type="button" class="btn btn-primary" onclick="editCustomer()">
+              <i class="fas fa-edit"></i>
+              <span data-translate="edit">تعديل</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--   Core JS Files   -->
+    <script src="assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Datatables -->
+    <script src="assets/js/plugin/datatables/datatables.min.js"></script>
+
+    <!-- Sweet Alert -->
+    <script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="assets/js/kaiadmin.min.js"></script>
+
+    <!-- i18n and POS System -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/pos-system.js"></script>
+
+    <script>
+      // Customer report functionality
+      let customersData = [];
+      let filteredData = [];
+      let customerTypeChart, customerGrowthChart;
+      let currentCustomer = null;
+
+      // Load customer data on page load
+      document.addEventListener('DOMContentLoaded', function() {
+        loadCustomersData();
+        initializeCharts();
+        initializeDataTable();
+        setDefaultDates();
+      });
+
+      function loadCustomersData() {
+        // In a real application, this would fetch from a database
+        customersData = [
+          {
+            id: 1,
+            name: "أحمد محمد علي",
+            phone: "0501234567",
+            email: "ahmed@email.com",
+            totalSpent: 15750.00,
+            totalOrders: 28,
+            avgOrderValue: 562.50,
+            lastVisit: "2024-01-22",
+            firstVisit: "2023-08-15",
+            type: "vip",
+            status: "active",
+            address: "الرياض، حي النخيل",
+            notes: "عميل مميز - خصم 10%"
+          },
+          {
+            id: 2,
+            name: "فاطمة سالم أحمد",
+            phone: "0507654321",
+            email: "fatima@email.com",
+            totalSpent: 8950.00,
+            totalOrders: 15,
+            avgOrderValue: 596.67,
+            lastVisit: "2024-01-21",
+            firstVisit: "2023-11-20",
+            type: "regular",
+            status: "active",
+            address: "جدة، حي الصفا",
+            notes: "تفضل المنتجات الإلكترونية"
+          },
+          {
+            id: 3,
+            name: "محمد عبدالله سعد",
+            phone: "0509876543",
+            email: "mohammed@email.com",
+            totalSpent: 12300.00,
+            totalOrders: 22,
+            avgOrderValue: 559.09,
+            lastVisit: "2024-01-20",
+            firstVisit: "2023-06-10",
+            type: "vip",
+            status: "active",
+            address: "الدمام، حي الشاطئ",
+            notes: "يشتري بكميات كبيرة"
+          },
+          {
+            id: 4,
+            name: "نورا خالد محمد",
+            phone: "0502468135",
+            email: "nora@email.com",
+            totalSpent: 3450.00,
+            totalOrders: 8,
+            avgOrderValue: 431.25,
+            lastVisit: "2024-01-19",
+            firstVisit: "2024-01-05",
+            type: "new",
+            status: "active",
+            address: "مكة، حي العزيزية",
+            notes: "عميلة جديدة"
+          },
+          {
+            id: 5,
+            name: "خالد يوسف علي",
+            phone: "0503691472",
+            email: "khalid@email.com",
+            totalSpent: 6750.00,
+            totalOrders: 12,
+            avgOrderValue: 562.50,
+            lastVisit: "2024-01-18",
+            firstVisit: "2023-09-25",
+            type: "regular",
+            status: "active",
+            address: "الطائف، حي الملك فهد",
+            notes: "يفضل الدفع نقداً"
+          },
+          {
+            id: 6,
+            name: "سارة أحمد محمد",
+            phone: "0508529637",
+            email: "sara@email.com",
+            totalSpent: 2150.00,
+            totalOrders: 5,
+            avgOrderValue: 430.00,
+            lastVisit: "2024-01-17",
+            firstVisit: "2023-12-10",
+            type: "regular",
+            status: "inactive",
+            address: "المدينة، حي الأنصار",
+            notes: "لم تشتر منذ فترة"
+          },
+          {
+            id: 7,
+            name: "عبدالرحمن سعد",
+            phone: "0505174829",
+            email: "abdulrahman@email.com",
+            totalSpent: 18950.00,
+            totalOrders: 35,
+            avgOrderValue: 541.43,
+            lastVisit: "2024-01-23",
+            firstVisit: "2023-03-20",
+            type: "vip",
+            status: "active",
+            address: "الرياض، حي الملز",
+            notes: "أفضل عميل - خصم 15%"
+          },
+          {
+            id: 8,
+            name: "مريم عبدالله",
+            phone: "0506283947",
+            email: "mariam@email.com",
+            totalSpent: 4850.00,
+            totalOrders: 9,
+            avgOrderValue: 538.89,
+            lastVisit: "2024-01-16",
+            firstVisit: "2023-10-15",
+            type: "regular",
+            status: "active",
+            address: "الخبر، حي الراكة",
+            notes: "تحب المنتجات الجديدة"
+          }
+        ];
+
+        filteredData = [...customersData];
+        updateSummaryStats();
+        renderCustomersTable();
+        renderTopCustomers();
+        renderRecentActivity();
+        updateCharts();
+      }
+
+      function updateSummaryStats() {
+        const totalCustomers = filteredData.length;
+        const newCustomers = filteredData.filter(c => c.type === 'new').length;
+        const vipCustomers = filteredData.filter(c => c.type === 'vip').length;
+        
+        const totalSpent = filteredData.reduce((sum, c) => sum + c.totalSpent, 0);
+        const totalOrders = filteredData.reduce((sum, c) => sum + c.totalOrders, 0);
+        const avgOrderValue = totalOrders > 0 ? totalSpent / totalOrders : 0;
+        
+        const repeatCustomers = filteredData.filter(c => c.totalOrders > 1).length;
+        const repeatPercentage = totalCustomers > 0 ? (repeatCustomers / totalCustomers) * 100 : 0;
+
+        document.getElementById('totalCustomers').textContent = totalCustomers.toLocaleString();
+        document.getElementById('newCustomers').textContent = newCustomers.toLocaleString();
+        document.getElementById('vipCustomers').textContent = vipCustomers.toLocaleString();
+        document.getElementById('avgOrderValue').textContent = formatCurrency(avgOrderValue);
+        document.getElementById('totalOrders').textContent = totalOrders.toLocaleString();
+        document.getElementById('repeatCustomers').textContent = repeatPercentage.toFixed(1) + '%';
+        document.getElementById('customerGrowth').textContent = '+12.5%';
+        document.getElementById('avgVisitFreq').textContent = '2.8 مرة/شهر';
+      }
+
+      function renderCustomersTable() {
+        const tbody = document.getElementById('customersTableBody');
+
+        tbody.innerHTML = filteredData.map(customer => {
+          const typeBadge = getCustomerTypeBadge(customer.type);
+          const statusBadge = customer.status === 'active' ? 
+            '<span class="badge badge-success">نشط</span>' : 
+            '<span class="badge badge-secondary">غير نشط</span>';
+
+          return `
+            <tr class="${customer.status === 'inactive' ? 'table-secondary' : ''}">
+              <td>
+                <div>
+                  <strong>${customer.name}</strong>
+                  <br>
+                  <small class="text-muted">${customer.email}</small>
+                </div>
+              </td>
+              <td>${customer.phone}</td>
+              <td>${formatCurrency(customer.totalSpent)}</td>
+              <td>
+                <span class="badge badge-info">${customer.totalOrders}</span>
+              </td>
+              <td>${formatCurrency(customer.avgOrderValue)}</td>
+              <td>${formatDate(customer.lastVisit)}</td>
+              <td>${typeBadge}</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-sm btn-info" onclick="viewCustomer(${customer.id})" title="عرض">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" onclick="editCustomer(${customer.id})" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-success" onclick="contactCustomer('${customer.phone}')" title="اتصال">
+                    <i class="fas fa-phone"></i>
+                  </button>
+                  <button class="btn btn-sm btn-warning" onclick="viewPurchaseHistory(${customer.id})" title="تاريخ المشتريات">
+                    <i class="fas fa-history"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderTopCustomers() {
+        const topCustomers = [...filteredData]
+          .sort((a, b) => b.totalSpent - a.totalSpent)
+          .slice(0, 5);
+
+        const tbody = document.getElementById('topCustomersTable');
+
+        tbody.innerHTML = topCustomers.map(customer => {
+          const typeBadge = getCustomerTypeBadge(customer.type);
+          return `
+            <tr>
+              <td>
+                <strong>${customer.name}</strong>
+                <br>
+                <small class="text-muted">${customer.phone}</small>
+              </td>
+              <td>${formatCurrency(customer.totalSpent)}</td>
+              <td>
+                <span class="badge badge-info">${customer.totalOrders}</span>
+              </td>
+              <td>${typeBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderRecentActivity() {
+        const recentCustomers = [...filteredData]
+          .sort((a, b) => new Date(b.lastVisit) - new Date(a.lastVisit))
+          .slice(0, 5);
+
+        const tbody = document.getElementById('recentActivityTable');
+
+        tbody.innerHTML = recentCustomers.map(customer => {
+          const statusBadge = customer.status === 'active' ? 
+            '<span class="badge badge-success">نشط</span>' : 
+            '<span class="badge badge-secondary">غير نشط</span>';
+
+          return `
+            <tr>
+              <td>
+                <strong>${customer.name}</strong>
+              </td>
+              <td>${formatDate(customer.lastVisit)}</td>
+              <td>${formatCurrency(customer.avgOrderValue)}</td>
+              <td>${statusBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function getCustomerTypeBadge(type) {
+        switch(type) {
+          case 'vip':
+            return '<span class="badge badge-warning"><i class="fas fa-star"></i> مميز</span>';
+          case 'regular':
+            return '<span class="badge badge-primary">عادي</span>';
+          case 'new':
+            return '<span class="badge badge-success">جديد</span>';
+          default:
+            return '<span class="badge badge-secondary">غير محدد</span>';
+        }
+      }
+
+      function initializeCharts() {
+        // Customer Type Chart
+        const typeCtx = document.getElementById('customerTypeChart').getContext('2d');
+        customerTypeChart = new Chart(typeCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['عملاء مميزون', 'عملاء عاديون', 'عملاء جدد'],
+            datasets: [{
+              data: [],
+              backgroundColor: ['#ffc107', '#007bff', '#28a745']
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+
+        // Customer Growth Chart
+        const growthCtx = document.getElementById('customerGrowthChart').getContext('2d');
+        customerGrowthChart = new Chart(growthCtx, {
+          type: 'line',
+          data: {
+            labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'],
+            datasets: [{
+              label: 'عملاء جدد',
+              data: [45, 52, 38, 67, 73, 89],
+              borderColor: '#007bff',
+              backgroundColor: 'rgba(0, 123, 255, 0.1)',
+              tension: 0.4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      }
+
+      function updateCharts() {
+        // Update Customer Type Chart
+        const vipCount = filteredData.filter(c => c.type === 'vip').length;
+        const regularCount = filteredData.filter(c => c.type === 'regular').length;
+        const newCount = filteredData.filter(c => c.type === 'new').length;
+
+        customerTypeChart.data.datasets[0].data = [vipCount, regularCount, newCount];
+        customerTypeChart.update();
+      }
+
+      function viewCustomer(customerId) {
+        const customer = customersData.find(c => c.id === customerId);
+        if (!customer) return;
+
+        currentCustomer = customer;
+
+        const detailsHtml = `
+          <div class="customer-details">
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <h5>المعلومات الشخصية</h5>
+                <p><strong>الاسم:</strong> ${customer.name}</p>
+                <p><strong>الهاتف:</strong> ${customer.phone}</p>
+                <p><strong>البريد الإلكتروني:</strong> ${customer.email}</p>
+                <p><strong>العنوان:</strong> ${customer.address}</p>
+                <p><strong>النوع:</strong> ${getCustomerTypeBadge(customer.type)}</p>
+              </div>
+              <div class="col-md-6">
+                <h5>إحصائيات الشراء</h5>
+                <p><strong>إجمالي المشتريات:</strong> ${formatCurrency(customer.totalSpent)}</p>
+                <p><strong>عدد الطلبات:</strong> ${customer.totalOrders}</p>
+                <p><strong>متوسط قيمة الطلب:</strong> ${formatCurrency(customer.avgOrderValue)}</p>
+                <p><strong>أول زيارة:</strong> ${formatDate(customer.firstVisit)}</p>
+                <p><strong>آخر زيارة:</strong> ${formatDate(customer.lastVisit)}</p>
+              </div>
+            </div>
+            
+            ${customer.notes ? `<div class="mt-3"><strong>ملاحظات:</strong> ${customer.notes}</div>` : ''}
+          </div>
+        `;
+
+        document.getElementById('customerDetailsContent').innerHTML = detailsHtml;
+        const modal = new bootstrap.Modal(document.getElementById('customerDetailsModal'));
+        modal.show();
+      }
+
+      function editCustomer(customerId = null) {
+        if (customerId) {
+          currentCustomer = customersData.find(c => c.id === customerId);
+        }
+        
+        if (!currentCustomer) {
+          showAlert('error', 'لم يتم العثور على العميل');
+          return;
+        }
+
+        // Redirect to customer edit page
+        window.location.href = `customers.html?edit=${currentCustomer.id}`;
+      }
+
+      function contactCustomer(phone) {
+        showAlert('info', `سيتم الاتصال بالرقم: ${phone}`);
+      }
+
+      function viewPurchaseHistory(customerId) {
+        const customer = customersData.find(c => c.id === customerId);
+        if (!customer) return;
+
+        // Redirect to sales history with customer filter
+        window.location.href = `sales-history.html?customer=${customerId}`;
+      }
+
+      function formatCurrency(amount) {
+        return `${amount.toFixed(2)} ر.س`;
+      }
+
+      function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('ar-SA');
+      }
+
+      function initializeDataTable() {
+        $('#customersTable').DataTable({
+          "pageLength": 10,
+          "searching": true,
+          "ordering": true,
+          "info": true,
+          "autoWidth": false,
+          "responsive": true
+        });
+      }
+
+      function setDefaultDates() {
+        const today = new Date();
+        const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, today.getDate());
+        
+        document.getElementById('dateFromFilter').value = lastMonth.toISOString().split('T')[0];
+        document.getElementById('dateToFilter').value = today.toISOString().split('T')[0];
+      }
+
+      function applyFilters() {
+        const dateFrom = document.getElementById('dateFromFilter').value;
+        const dateTo = document.getElementById('dateToFilter').value;
+        const customerType = document.getElementById('customerTypeFilter').value;
+
+        filteredData = customersData.filter(customer => {
+          let matchesDate = true;
+          let matchesType = customerType === 'all' || customer.type === customerType;
+
+          if (dateFrom && dateTo) {
+            const lastVisit = new Date(customer.lastVisit);
+            const fromDate = new Date(dateFrom);
+            const toDate = new Date(dateTo);
+            matchesDate = lastVisit >= fromDate && lastVisit <= toDate;
+          }
+
+          return matchesDate && matchesType;
+        });
+
+        updateSummaryStats();
+        renderCustomersTable();
+        renderTopCustomers();
+        renderRecentActivity();
+        updateCharts();
+      }
+
+      function sortCustomers() {
+        const sortBy = document.getElementById('sortBy').value;
+
+        filteredData.sort((a, b) => {
+          switch(sortBy) {
+            case 'total_desc':
+              return b.totalSpent - a.totalSpent;
+            case 'total_asc':
+              return a.totalSpent - b.totalSpent;
+            case 'visits_desc':
+              return b.totalOrders - a.totalOrders;
+            case 'name_asc':
+              return a.name.localeCompare(b.name);
+            case 'last_visit_desc':
+              return new Date(b.lastVisit) - new Date(a.lastVisit);
+            default:
+              return 0;
+          }
+        });
+
+        renderCustomersTable();
+      }
+
+      function refreshReport() {
+        loadCustomersData();
+        showAlert('success', 'تم تحديث التقرير بنجاح');
+      }
+
+      function exportReport() {
+        // In a real application, this would generate and download a report
+        showAlert('info', 'سيتم تصدير التقرير قريباً');
+      }
+
+      function printReport() {
+        window.print();
+      }
+
+      function showAlert(type, message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type === 'error' ? 'danger' : type} alert-floating alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          if (alertDiv.parentNode) {
+            alertDiv.remove();
+          }
+        }, 3000);
+      }
+
+      // Search functionality
+      document.getElementById('searchCustomers').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        filteredData = customersData.filter(customer => 
+          customer.name.toLowerCase().includes(searchTerm) ||
+          customer.phone.includes(searchTerm) ||
+          customer.email.toLowerCase().includes(searchTerm)
+        );
+        
+        renderCustomersTable();
+        updateSummaryStats();
+      });
+    </script>
+  </body>
+</html>

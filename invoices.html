@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title data-translate="invoices">إدارة الفواتير - POS System</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="assets/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="assets/css/pos-custom.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header" data-background-color="dark">
+            <span class="sidebar-title" style="font-size:1.35rem;font-weight:bold;letter-spacing:0.5px;color:#fff;padding-left:8px;">POS System</span>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+            <button class="topbar-toggler more">
+              <i class="gg-more-vertical-alt"></i>
+            </button>
+          </div>
+          <!-- End Logo Header -->
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="index.html">
+                  <i class="fas fa-home"></i>
+                  <p data-translate="dashboard">لوحة التحكم</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="pos.html">
+                  <i class="fas fa-cash-register"></i>
+                  <p data-translate="pos">نقطة البيع</p>
+                </a>
+              </li>
+              <li class="nav-section">
+                <span class="sidebar-mini-icon">
+                  <i class="fa fa-ellipsis-h"></i>
+                </span>
+                <h4 class="text-section" data-translate="posModules">وحدات نقطة البيع</h4>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#products">
+                  <i class="fas fa-box"></i>
+                  <p data-translate="products">المنتجات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="products">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="products.html">
+                        <span class="sub-item" data-translate="allProducts">جميع المنتجات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="add-product.html">
+                        <span class="sub-item" data-translate="addProduct">إضافة منتج</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="categories.html">
+                        <span class="sub-item" data-translate="categories">الفئات</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#inventory">
+                  <i class="fas fa-warehouse"></i>
+                  <p data-translate="inventory">المخزون</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="inventory">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="inventory.html">
+                        <span class="sub-item" data-translate="stockLevels">مستويات المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="low-stock.html">
+                        <span class="sub-item" data-translate="lowStock">مخزون منخفض</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item active">
+                <a data-bs-toggle="collapse" href="#sales" class="collapsed" aria-expanded="true">
+                  <i class="fas fa-chart-line"></i>
+                  <p data-translate="sales">المبيعات</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse show" id="sales">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-history.html">
+                        <span class="sub-item" data-translate="salesHistory">تاريخ المبيعات</span>
+                      </a>
+                    </li>
+                    <li class="active">
+                      <a href="invoices.html">
+                        <span class="sub-item" data-translate="invoices">الفواتير</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="customers.html">
+                  <i class="fas fa-users"></i>
+                  <p data-translate="customers">العملاء</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#reports">
+                  <i class="fas fa-chart-bar"></i>
+                  <p data-translate="reports">التقارير</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="reports">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="sales-report.html">
+                        <span class="sub-item" data-translate="salesReport">تقرير المبيعات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="inventory-report.html">
+                        <span class="sub-item" data-translate="inventoryReport">تقرير المخزون</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="customer-report.html">
+                        <span class="sub-item" data-translate="customerReport">تقرير العملاء</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="settings.html">
+                  <i class="fas fa-cog"></i>
+                  <p data-translate="settings">الإعدادات</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- Logo Header -->
+            <div class="logo-header" data-background-color="dark">
+              <a href="index.html" class="logo">
+                <img
+                  src="assets/img/kaiadmin/logo_light.svg"
+                  alt="navbar brand"
+                  class="navbar-brand"
+                  height="20"
+                />
+              </a>
+              <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                  <i class="gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                  <i class="gg-menu-left"></i>
+                </button>
+              </div>
+              <button class="topbar-toggler more">
+                <i class="gg-more-vertical-alt"></i>
+              </button>
+            </div>
+            <!-- End Logo Header -->
+          </div>
+          <!-- Navbar Header -->
+          <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+            <div class="container-fluid">
+              <div class="d-flex align-items-center">
+                <h3 class="fw-bold mb-0" data-translate="invoices">إدارة الفواتير</h3>
+              </div>
+
+              <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+
+                <li class="nav-item">
+                  <a href="pos.html" class="btn btn-success">
+                    <i class="fas fa-cash-register"></i>
+                    <span data-translate="openPOS">فتح نقطة البيع</span>
+                  </a>
+                </li>
+                <li class="nav-item topbar-user dropdown hidden-caret ms-3">
+                  <a
+                    class="dropdown-toggle profile-pic"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    aria-expanded="false"
+                  >
+                    <div class="avatar-sm">
+                      <img
+                        src="assets/img/profile.jpg"
+                        alt="..."
+                        class="avatar-img rounded-circle"
+                      />
+                    </div>
+                    <span class="profile-username">
+                      <span class="op-7">Hi,</span>
+                      <span class="fw-bold">Admin</span>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-user animated fadeIn">
+                    <div class="dropdown-user-scroll scrollbar-outer">
+                      <li>
+                        <div class="user-box">
+                          <div class="avatar-lg">
+                            <img
+                              src="assets/img/profile.jpg"
+                              alt="image profile"
+                              class="avatar-img rounded"
+                            />
+                          </div>
+                          <div class="u-text">
+                            <h4>Admin</h4>
+                            <p class="text-muted">admin@pos.com</p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="myProfile">ملفي الشخصي</a>
+                        <a class="dropdown-item" href="#" data-translate="settings">الإعدادات</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#" data-translate="logout">تسجيل الخروج</a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- End Navbar -->
+        </div>
+        <br>
+        <br>
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+              <div>
+                <h3 class="fw-bold mb-3" data-translate="invoices">الفواتير</h3>
+                <h6 class="op-7 mb-2" data-translate="manageInvoicesDesc">إدارة ومتابعة جميع الفواتير</h6>
+              </div>
+              <div class="ms-md-auto py-2 py-md-0">
+                <button class="btn btn-primary btn-round" onclick="createNewInvoice()">
+                  <i class="fas fa-plus"></i>
+                  <span data-translate="createInvoice">إنشاء فاتورة جديدة</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Invoice Stats -->
+            <div class="row">
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-primary bubble-shadow-small">
+                          <i class="fas fa-file-invoice"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="totalInvoices">إجمالي الفواتير</p>
+                          <h4 class="card-title" id="totalInvoices">1,247</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-success bubble-shadow-small">
+                          <i class="fas fa-check-circle"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="paidInvoices">الفواتير المدفوعة</p>
+                          <h4 class="card-title" id="paidInvoices">1,156</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-warning bubble-shadow-small">
+                          <i class="fas fa-clock"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="pendingInvoices">الفواتير المعلقة</p>
+                          <h4 class="card-title" id="pendingInvoices">67</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card card-stats card-round">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-icon">
+                        <div class="icon-big text-center icon-info bubble-shadow-small">
+                          <i class="fas fa-dollar-sign"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3 ms-sm-0">
+                        <div class="numbers">
+                          <p class="card-category" data-translate="totalAmount">إجمالي المبلغ</p>
+                          <h4 class="card-title" id="totalAmount">485,750 ر.س</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Options -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="d-flex align-items-center">
+                      <h4 class="card-title" data-translate="filterOptions">خيارات التصفية</h4>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-2">
+                        <div class="form-group">
+                          <label for="statusFilter" data-translate="status">الحالة</label>
+                          <select class="form-control" id="statusFilter" onchange="filterInvoices()">
+                            <option value="all">جميع الحالات</option>
+                            <option value="paid">مدفوعة</option>
+                            <option value="pending">معلقة</option>
+                            <option value="overdue">متأخرة</option>
+                            <option value="cancelled">ملغية</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-2">
+                        <div class="form-group">
+                          <label for="paymentMethodFilter" data-translate="paymentMethod">طريقة الدفع</label>
+                          <select class="form-control" id="paymentMethodFilter" onchange="filterInvoices()">
+                            <option value="all">جميع الطرق</option>
+                            <option value="cash">نقداً</option>
+                            <option value="card">بطاقة</option>
+                            <option value="transfer">تحويل</option>
+                            <option value="credit">آجل</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-2">
+                        <div class="form-group">
+                          <label for="dateFromFilter" data-translate="dateFrom">من تاريخ</label>
+                          <input type="date" class="form-control" id="dateFromFilter" onchange="filterInvoices()">
+                        </div>
+                      </div>
+                      <div class="col-md-2">
+                        <div class="form-group">
+                          <label for="dateToFilter" data-translate="dateTo">إلى تاريخ</label>
+                          <input type="date" class="form-control" id="dateToFilter" onchange="filterInvoices()">
+                        </div>
+                      </div>
+                      <div class="col-md-2">
+                        <div class="form-group">
+                          <label for="customerFilter" data-translate="customer">العميل</label>
+                          <select class="form-control" id="customerFilter" onchange="filterInvoices()">
+                            <option value="all">جميع العملاء</option>
+                            <option value="أحمد محمد">أحمد محمد</option>
+                            <option value="فاطمة علي">فاطمة علي</option>
+                            <option value="محمد سالم">محمد سالم</option>
+                            <option value="نورا أحمد">نورا أحمد</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-2">
+                        <div class="form-group">
+                          <label for="sortBy" data-translate="sortBy">ترتيب حسب</label>
+                          <select class="form-control" id="sortBy" onchange="sortInvoices()">
+                            <option value="date_desc">التاريخ (الأحدث)</option>
+                            <option value="date_asc">التاريخ (الأقدم)</option>
+                            <option value="amount_desc">المبلغ (عالي-منخفض)</option>
+                            <option value="amount_asc">المبلغ (منخفض-عالي)</option>
+                            <option value="invoice_desc">رقم الفاتورة (تنازلي)</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Invoices Table -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="d-flex align-items-center">
+                      <h4 class="card-title" data-translate="invoicesList">قائمة الفواتير</h4>
+                      <div class="ms-auto">
+                        <div class="input-group">
+                          <input type="text" class="form-control" id="searchInvoices" 
+                                 data-translate="searchInvoices" placeholder="البحث في الفواتير...">
+                          <div class="input-group-append">
+                            <button class="btn btn-search pe-1">
+                              <i class="fa fa-search search-icon"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table id="invoicesTable" class="display table table-striped table-hover">
+                        <thead>
+                          <tr>
+                            <th data-translate="invoiceNumber">رقم الفاتورة</th>
+                            <th data-translate="customer">العميل</th>
+                            <th data-translate="date">التاريخ</th>
+                            <th data-translate="amount">المبلغ</th>
+                            <th data-translate="paymentMethod">طريقة الدفع</th>
+                            <th data-translate="status">الحالة</th>
+                            <th data-translate="dueDate">تاريخ الاستحقاق</th>
+                            <th data-translate="actions">الإجراءات</th>
+                          </tr>
+                        </thead>
+                        <tbody id="invoicesTableBody">
+                          <!-- Invoices will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer no-print">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="copyright">
+              2024, POS System
+            </div>
+            <div class="text-center">
+              Created by Control A team
+            </div>
+            <div>
+              <span data-translate="version">الإصدار</span> 1.0.0
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Invoice Details Modal -->
+    <div class="modal fade" id="invoiceDetailsModal" tabindex="-1" aria-labelledby="invoiceDetailsModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="invoiceDetailsModalLabel" data-translate="invoiceDetails">تفاصيل الفاتورة</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="invoiceDetailsContent">
+            <!-- Invoice details will be loaded here -->
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="close">إغلاق</button>
+            <button type="button" class="btn btn-primary" onclick="printInvoice()">
+              <i class="fas fa-print"></i>
+              <span data-translate="print">طباعة</span>
+            </button>
+            <button type="button" class="btn btn-info" onclick="downloadInvoice()">
+              <i class="fas fa-download"></i>
+              <span data-translate="download">تحميل</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="paymentModalLabel" data-translate="recordPayment">تسجيل دفعة</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="paymentForm">
+              <input type="hidden" id="paymentInvoiceId">
+              <div class="mb-3">
+                <label for="paymentInvoiceNumber" class="form-label" data-translate="invoiceNumber">رقم الفاتورة</label>
+                <input type="text" class="form-control" id="paymentInvoiceNumber" readonly>
+              </div>
+              <div class="mb-3">
+                <label for="paymentAmount" class="form-label" data-translate="amount">المبلغ</label>
+                <input type="number" class="form-control" id="paymentAmount" step="0.01" required>
+              </div>
+              <div class="mb-3">
+                <label for="paymentMethod" class="form-label" data-translate="paymentMethod">طريقة الدفع</label>
+                <select class="form-control" id="paymentMethod" required>
+                  <option value="">اختر طريقة الدفع</option>
+                  <option value="cash">نقداً</option>
+                  <option value="card">بطاقة ائتمان</option>
+                  <option value="transfer">تحويل بنكي</option>
+                  <option value="check">شيك</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="paymentDate" class="form-label" data-translate="paymentDate">تاريخ الدفع</label>
+                <input type="date" class="form-control" id="paymentDate" required>
+              </div>
+              <div class="mb-3">
+                <label for="paymentNotes" class="form-label" data-translate="notes">ملاحظات</label>
+                <textarea class="form-control" id="paymentNotes" rows="2"></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+            <button type="button" class="btn btn-primary" onclick="recordPayment()">
+              <i class="fas fa-save"></i>
+              <span data-translate="recordPayment">تسجيل الدفعة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--   Core JS Files   -->
+    <script src="assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Datatables -->
+    <script src="assets/js/plugin/datatables/datatables.min.js"></script>
+
+    <!-- Sweet Alert -->
+    <script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="assets/js/kaiadmin.min.js"></script>
+
+    <!-- i18n and POS System -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/pos-system.js"></script>
+
+    <script>
+      // Invoices management functionality
+      let invoices = [];
+      let filteredInvoices = [];
+      let currentInvoice = null;
+
+      // Load invoices on page load
+      document.addEventListener('DOMContentLoaded', function() {
+        loadInvoices();
+        initializeDataTable();
+        setDefaultDates();
+      });
+
+      function loadInvoices() {
+        // In a real application, this would fetch from a database
+        invoices = [
+          {
+            id: 1,
+            invoiceNumber: "INV-2024-001",
+            customer: "أحمد محمد",
+            customerPhone: "0501234567",
+            date: "2024-01-20",
+            dueDate: "2024-02-20",
+            amount: 2850.00,
+            paidAmount: 2850.00,
+            paymentMethod: "cash",
+            status: "paid",
+            items: [
+              { name: "لابتوب ديل", quantity: 1, price: 2500.00, total: 2500.00 },
+              { name: "ماوس لاسلكي", quantity: 2, price: 175.00, total: 350.00 }
+            ],
+            tax: 427.50,
+            discount: 0,
+            notes: "عميل مميز"
+          },
+          {
+            id: 2,
+            invoiceNumber: "INV-2024-002",
+            customer: "فاطمة علي",
+            customerPhone: "0507654321",
+            date: "2024-01-21",
+            dueDate: "2024-02-21",
+            amount: 1350.00,
+            paidAmount: 0,
+            paymentMethod: "credit",
+            status: "pending",
+            items: [
+              { name: "هاتف ذكي", quantity: 1, price: 1200.00, total: 1200.00 },
+              { name: "غطاء حماية", quantity: 1, price: 150.00, total: 150.00 }
+            ],
+            tax: 202.50,
+            discount: 50.00,
+            notes: "دفع آجل - 30 يوم"
+          },
+          {
+            id: 3,
+            invoiceNumber: "INV-2024-003",
+            customer: "محمد سالم",
+            customerPhone: "0509876543",
+            date: "2024-01-19",
+            dueDate: "2024-01-19",
+            amount: 425.00,
+            paidAmount: 425.00,
+            paymentMethod: "card",
+            status: "paid",
+            items: [
+              { name: "قميص قطني", quantity: 3, price: 85.00, total: 255.00 },
+              { name: "حزام جلدي", quantity: 1, price: 170.00, total: 170.00 }
+            ],
+            tax: 63.75,
+            discount: 25.00,
+            notes: ""
+          },
+          {
+            id: 4,
+            invoiceNumber: "INV-2024-004",
+            customer: "نورا أحمد",
+            customerPhone: "0502468135",
+            date: "2024-01-18",
+            dueDate: "2024-01-25",
+            amount: 675.00,
+            paidAmount: 300.00,
+            paymentMethod: "transfer",
+            status: "overdue",
+            items: [
+              { name: "ساعة يد", quantity: 1, price: 350.00, total: 350.00 },
+              { name: "سوار ذهبي", quantity: 1, price: 325.00, total: 325.00 }
+            ],
+            tax: 101.25,
+            discount: 0,
+            notes: "دفع جزئي"
+          },
+          {
+            id: 5,
+            invoiceNumber: "INV-2024-005",
+            customer: "خالد يوسف",
+            customerPhone: "0503691472",
+            date: "2024-01-22",
+            dueDate: "2024-01-22",
+            amount: 180.00,
+            paidAmount: 0,
+            paymentMethod: "cash",
+            status: "cancelled",
+            items: [
+              { name: "كتاب البرمجة", quantity: 4, price: 45.00, total: 180.00 }
+            ],
+            tax: 27.00,
+            discount: 0,
+            notes: "ألغيت بطلب العميل"
+          }
+        ];
+
+        filteredInvoices = [...invoices];
+        renderInvoicesTable();
+        updateStats();
+      }
+
+      function renderInvoicesTable() {
+        const tbody = document.getElementById('invoicesTableBody');
+
+        tbody.innerHTML = filteredInvoices.map(invoice => {
+          const statusBadge = getStatusBadge(invoice.status);
+          const paymentMethodText = getPaymentMethodText(invoice.paymentMethod);
+
+          return `
+            <tr class="${invoice.status === 'overdue' ? 'table-warning' : invoice.status === 'cancelled' ? 'table-danger' : ''}">
+              <td>
+                <strong>${invoice.invoiceNumber}</strong>
+              </td>
+              <td>
+                <div>
+                  <strong>${invoice.customer}</strong>
+                  <br>
+                  <small class="text-muted">${invoice.customerPhone}</small>
+                </div>
+              </td>
+              <td>${formatDate(invoice.date)}</td>
+              <td>${formatCurrency(invoice.amount)}</td>
+              <td>${paymentMethodText}</td>
+              <td>${statusBadge}</td>
+              <td>${formatDate(invoice.dueDate)}</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-sm btn-info" onclick="viewInvoice(${invoice.id})" title="عرض">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" onclick="printInvoice(${invoice.id})" title="طباعة">
+                    <i class="fas fa-print"></i>
+                  </button>
+                  ${invoice.status === 'pending' || invoice.status === 'overdue' ? 
+                    `<button class="btn btn-sm btn-success" onclick="recordPaymentModal(${invoice.id})" title="تسجيل دفعة">
+                      <i class="fas fa-dollar-sign"></i>
+                    </button>` : ''}
+                  ${invoice.status !== 'paid' && invoice.status !== 'cancelled' ? 
+                    `<button class="btn btn-sm btn-warning" onclick="editInvoice(${invoice.id})" title="تعديل">
+                      <i class="fas fa-edit"></i>
+                    </button>` : ''}
+                  ${invoice.status === 'pending' ? 
+                    `<button class="btn btn-sm btn-danger" onclick="cancelInvoice(${invoice.id})" title="إلغاء">
+                      <i class="fas fa-times"></i>
+                    </button>` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function getStatusBadge(status) {
+        switch(status) {
+          case 'paid':
+            return '<span class="badge badge-success">مدفوعة</span>';
+          case 'pending':
+            return '<span class="badge badge-warning">معلقة</span>';
+          case 'overdue':
+            return '<span class="badge badge-danger">متأخرة</span>';
+          case 'cancelled':
+            return '<span class="badge badge-secondary">ملغية</span>';
+          default:
+            return '<span class="badge badge-info">غير محدد</span>';
+        }
+      }
+
+      function getPaymentMethodText(method) {
+        switch(method) {
+          case 'cash':
+            return '<i class="fas fa-money-bill-wave text-success"></i> نقداً';
+          case 'card':
+            return '<i class="fas fa-credit-card text-primary"></i> بطاقة';
+          case 'transfer':
+            return '<i class="fas fa-university text-info"></i> تحويل';
+          case 'credit':
+            return '<i class="fas fa-clock text-warning"></i> آجل';
+          case 'check':
+            return '<i class="fas fa-money-check text-secondary"></i> شيك';
+          default:
+            return method;
+        }
+      }
+
+      function formatCurrency(amount) {
+        return `${amount.toFixed(2)} ر.س`;
+      }
+
+      function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('ar-SA');
+      }
+
+      function updateStats() {
+        const totalInvoices = invoices.length;
+        const paidInvoices = invoices.filter(i => i.status === 'paid').length;
+        const pendingInvoices = invoices.filter(i => i.status === 'pending' || i.status === 'overdue').length;
+        const totalAmount = invoices.reduce((sum, i) => sum + i.amount, 0);
+
+        document.getElementById('totalInvoices').textContent = totalInvoices.toLocaleString();
+        document.getElementById('paidInvoices').textContent = paidInvoices.toLocaleString();
+        document.getElementById('pendingInvoices').textContent = pendingInvoices.toLocaleString();
+        document.getElementById('totalAmount').textContent = formatCurrency(totalAmount);
+      }
+
+      function initializeDataTable() {
+        $('#invoicesTable').DataTable({
+          "pageLength": 10,
+          "searching": true,
+          "ordering": true,
+          "info": true,
+          "autoWidth": false,
+          "responsive": true
+        });
+      }
+
+      function setDefaultDates() {
+        const today = new Date();
+        const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, today.getDate());
+        
+        document.getElementById('dateFromFilter').value = lastMonth.toISOString().split('T')[0];
+        document.getElementById('dateToFilter').value = today.toISOString().split('T')[0];
+        document.getElementById('paymentDate').value = today.toISOString().split('T')[0];
+      }
+
+      function filterInvoices() {
+        const status = document.getElementById('statusFilter').value;
+        const paymentMethod = document.getElementById('paymentMethodFilter').value;
+        const dateFrom = document.getElementById('dateFromFilter').value;
+        const dateTo = document.getElementById('dateToFilter').value;
+        const customer = document.getElementById('customerFilter').value;
+
+        filteredInvoices = invoices.filter(invoice => {
+          let matchesStatus = status === 'all' || invoice.status === status;
+          let matchesPaymentMethod = paymentMethod === 'all' || invoice.paymentMethod === paymentMethod;
+          let matchesCustomer = customer === 'all' || invoice.customer === customer;
+          let matchesDate = true;
+
+          if (dateFrom && dateTo) {
+            const invoiceDate = new Date(invoice.date);
+            const fromDate = new Date(dateFrom);
+            const toDate = new Date(dateTo);
+            matchesDate = invoiceDate >= fromDate && invoiceDate <= toDate;
+          }
+
+          return matchesStatus && matchesPaymentMethod && matchesCustomer && matchesDate;
+        });
+
+        renderInvoicesTable();
+      }
+
+      function sortInvoices() {
+        const sortBy = document.getElementById('sortBy').value;
+
+        filteredInvoices.sort((a, b) => {
+          switch(sortBy) {
+            case 'date_desc':
+              return new Date(b.date) - new Date(a.date);
+            case 'date_asc':
+              return new Date(a.date) - new Date(b.date);
+            case 'amount_desc':
+              return b.amount - a.amount;
+            case 'amount_asc':
+              return a.amount - b.amount;
+            case 'invoice_desc':
+              return b.invoiceNumber.localeCompare(a.invoiceNumber);
+            default:
+              return 0;
+          }
+        });
+
+        renderInvoicesTable();
+      }
+
+      function viewInvoice(invoiceId) {
+        const invoice = invoices.find(i => i.id === invoiceId);
+        if (!invoice) return;
+
+        currentInvoice = invoice;
+
+        const itemsHtml = invoice.items.map(item => `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.quantity}</td>
+            <td>${formatCurrency(item.price)}</td>
+            <td>${formatCurrency(item.total)}</td>
+          </tr>
+        `).join('');
+
+        const subtotal = invoice.items.reduce((sum, item) => sum + item.total, 0);
+
+        const detailsHtml = `
+          <div class="invoice-details">
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <h5>معلومات الفاتورة</h5>
+                <p><strong>رقم الفاتورة:</strong> ${invoice.invoiceNumber}</p>
+                <p><strong>التاريخ:</strong> ${formatDate(invoice.date)}</p>
+                <p><strong>تاريخ الاستحقاق:</strong> ${formatDate(invoice.dueDate)}</p>
+                <p><strong>الحالة:</strong> ${getStatusBadge(invoice.status)}</p>
+              </div>
+              <div class="col-md-6">
+                <h5>معلومات العميل</h5>
+                <p><strong>الاسم:</strong> ${invoice.customer}</p>
+                <p><strong>الهاتف:</strong> ${invoice.customerPhone}</p>
+                <p><strong>طريقة الدفع:</strong> ${getPaymentMethodText(invoice.paymentMethod)}</p>
+              </div>
+            </div>
+            
+            <div class="table-responsive">
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>المنتج</th>
+                    <th>الكمية</th>
+                    <th>السعر</th>
+                    <th>الإجمالي</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${itemsHtml}
+                </tbody>
+              </table>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6 offset-md-6">
+                <table class="table">
+                  <tr>
+                    <td><strong>المجموع الفرعي:</strong></td>
+                    <td>${formatCurrency(subtotal)}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الخصم:</strong></td>
+                    <td>${formatCurrency(invoice.discount)}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الضريبة:</strong></td>
+                    <td>${formatCurrency(invoice.tax)}</td>
+                  </tr>
+                  <tr class="table-primary">
+                    <td><strong>الإجمالي:</strong></td>
+                    <td><strong>${formatCurrency(invoice.amount)}</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>المدفوع:</strong></td>
+                    <td>${formatCurrency(invoice.paidAmount)}</td>
+                  </tr>
+                  <tr class="${invoice.amount - invoice.paidAmount > 0 ? 'table-warning' : 'table-success'}">
+                    <td><strong>المتبقي:</strong></td>
+                    <td><strong>${formatCurrency(invoice.amount - invoice.paidAmount)}</strong></td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+            
+            ${invoice.notes ? `<div class="mt-3"><strong>ملاحظات:</strong> ${invoice.notes}</div>` : ''}
+          </div>
+        `;
+
+        document.getElementById('invoiceDetailsContent').innerHTML = detailsHtml;
+        const modal = new bootstrap.Modal(document.getElementById('invoiceDetailsModal'));
+        modal.show();
+      }
+
+      function recordPaymentModal(invoiceId) {
+        const invoice = invoices.find(i => i.id === invoiceId);
+        if (!invoice) return;
+
+        document.getElementById('paymentInvoiceId').value = invoice.id;
+        document.getElementById('paymentInvoiceNumber').value = invoice.invoiceNumber;
+        document.getElementById('paymentAmount').value = (invoice.amount - invoice.paidAmount).toFixed(2);
+
+        const modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+        modal.show();
+      }
+
+      function recordPayment() {
+        const invoiceId = parseInt(document.getElementById('paymentInvoiceId').value);
+        const amount = parseFloat(document.getElementById('paymentAmount').value);
+        const method = document.getElementById('paymentMethod').value;
+        const date = document.getElementById('paymentDate').value;
+        const notes = document.getElementById('paymentNotes').value;
+
+        if (!amount || !method || !date) {
+          showAlert('error', 'يرجى ملء جميع الحقول المطلوبة');
+          return;
+        }
+
+        const invoiceIndex = invoices.findIndex(i => i.id === invoiceId);
+        if (invoiceIndex !== -1) {
+          invoices[invoiceIndex].paidAmount += amount;
+          invoices[invoiceIndex].paymentMethod = method;
+          
+          if (invoices[invoiceIndex].paidAmount >= invoices[invoiceIndex].amount) {
+            invoices[invoiceIndex].status = 'paid';
+          }
+        }
+
+        filteredInvoices = [...invoices];
+        renderInvoicesTable();
+        updateStats();
+
+        const modal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+        modal.hide();
+
+        showAlert('success', `تم تسجيل دفعة بقيمة ${formatCurrency(amount)} بنجاح`);
+      }
+
+      function editInvoice(invoiceId) {
+        showAlert('info', 'سيتم فتح صفحة تعديل الفاتورة');
+      }
+
+      function cancelInvoice(invoiceId) {
+        const invoice = invoices.find(i => i.id === invoiceId);
+        if (!invoice) return;
+
+        swal({
+          title: 'إلغاء الفاتورة',
+          text: `هل أنت متأكد من إلغاء الفاتورة ${invoice.invoiceNumber}؟`,
+          type: 'warning',
+          buttons: {
+            cancel: {
+              visible: true,
+              text: 'لا',
+              className: 'btn btn-danger'
+            },
+            confirm: {
+              text: 'نعم، إلغاء',
+              className: 'btn btn-success'
+            }
+          }
+        }).then((willCancel) => {
+          if (willCancel) {
+            const invoiceIndex = invoices.findIndex(i => i.id === invoiceId);
+            if (invoiceIndex !== -1) {
+              invoices[invoiceIndex].status = 'cancelled';
+            }
+
+            filteredInvoices = [...invoices];
+            renderInvoicesTable();
+            updateStats();
+            showAlert('success', 'تم إلغاء الفاتورة بنجاح');
+          }
+        });
+      }
+
+      function printInvoice(invoiceId = null) {
+        if (invoiceId) {
+          currentInvoice = invoices.find(i => i.id === invoiceId);
+        }
+        
+        if (!currentInvoice) {
+          showAlert('error', 'لم يتم العثور على الفاتورة');
+          return;
+        }
+
+        // In a real application, this would open a print dialog
+        showAlert('info', `سيتم طباعة الفاتورة ${currentInvoice.invoiceNumber}`);
+      }
+
+      function downloadInvoice() {
+        if (!currentInvoice) {
+          showAlert('error', 'لم يتم العثور على الفاتورة');
+          return;
+        }
+
+        // In a real application, this would generate and download a PDF
+        showAlert('info', `سيتم تحميل الفاتورة ${currentInvoice.invoiceNumber}`);
+      }
+
+      function createNewInvoice() {
+        window.location.href = 'pos.html';
+      }
+
+      function showAlert(type, message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type === 'error' ? 'danger' : type} alert-floating alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          if (alertDiv.parentNode) {
+            alertDiv.remove();
+          }
+        }, 3000);
+      }
+
+      // Search functionality
+      document.getElementById('searchInvoices').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        filteredInvoices = invoices.filter(invoice => 
+          invoice.invoiceNumber.toLowerCase().includes(searchTerm) ||
+          invoice.customer.toLowerCase().includes(searchTerm) ||
+          invoice.customerPhone.includes(searchTerm)
+        );
+        
+        renderInvoicesTable();
+      });
+    </script>
+  </body>
+</html>

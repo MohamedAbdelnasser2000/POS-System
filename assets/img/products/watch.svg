@@ -1,0 +1,11 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" fill="#f8f9fa"/>
+  <circle cx="100" cy="100" r="50" fill="#6f42c1" stroke="#6610f2" stroke-width="3"/>
+  <circle cx="100" cy="100" r="40" fill="#ffffff"/>
+  <circle cx="100" cy="100" r="3" fill="#343a40"/>
+  <line x1="100" y1="100" x2="100" y2="75" stroke="#343a40" stroke-width="3"/>
+  <line x1="100" y1="100" x2="120" y2="100" stroke="#343a40" stroke-width="2"/>
+  <rect x="85" y="50" width="30" height="15" rx="7" fill="#6f42c1"/>
+  <rect x="85" y="135" width="30" height="15" rx="7" fill="#6f42c1"/>
+  <text x="100" y="190" text-anchor="middle" font-family="Arial" font-size="14" fill="#495057">Watch</text>
+</svg>

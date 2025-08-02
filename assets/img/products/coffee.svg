@@ -1,0 +1,9 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" fill="#f8f9fa"/>
+  <rect x="60" y="60" width="80" height="100" rx="8" fill="#8b4513" stroke="#a0522d" stroke-width="2"/>
+  <rect x="65" y="65" width="70" height="90" fill="#d2691e"/>
+  <ellipse cx="100" cy="70" rx="30" ry="8" fill="#654321"/>
+  <path d="M70 75 Q75 70 80 75 Q85 70 90 75 Q95 70 100 75 Q105 70 110 75 Q115 70 120 75 Q125 70 130 75" stroke="#8b4513" stroke-width="2" fill="none"/>
+  <rect x="140" y="90" width="20" height="40" rx="10" fill="#8b4513"/>
+  <text x="100" y="190" text-anchor="middle" font-family="Arial" font-size="14" fill="#495057">Coffee</text>
+</svg>
